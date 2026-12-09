@@ -5,6 +5,8 @@ export interface Boton {
   texto: string;
   /** Mensaje precargado de WhatsApp. */
   mensaje: string;
+  /** Otro número de WhatsApp (solo dígitos, con indicativo). Por defecto, el de Sergio. */
+  numero?: string;
 }
 
 export interface Pregunta {

@@ -55,9 +55,11 @@ const travesias: PaginaTravesias = {
           { etiqueta: 'Precio', valor: pd },
           { etiqueta: 'Cupos', valor: pd },
         ],
+        // Información de Pulso Azul: WhatsApp de Daniela Zuluaga (pedido de Sergio, 2026-12-09)
         boton: {
           texto: 'Quiero información por WhatsApp',
-          mensaje: 'Hola Sergio, quiero información sobre Pulso Azul 2027.',
+          mensaje: 'Hola Dani, quiero información sobre Pulso Azul 2027.',
+          numero: '573122698808',
         },
       },
     },

@@ -19,6 +19,8 @@ interface Props {
   descripcion?: string;
   /** Mensaje precargado del botón de WhatsApp para esta página. */
   whatsappMensaje?: string;
+  /** Otro WhatsApp para el botón flotante. El header y el footer siguen con el de AQURA. */
+  whatsappNumero?: string;
   /** Páginas internas (como /estilos) no se indexan. */
   noIndexar?: boolean;
   /** Si la página aún no existe en el otro idioma, no se anuncia el alterno. */
@@ -31,6 +33,7 @@ const {
   titulo,
   descripcion = t.meta.descripcion,
   whatsappMensaje = t.whatsapp.mensajePorDefecto,
+  whatsappNumero,
   noIndexar = false,
   sinAlterno = false,
 } = Astro.props;
@@ -74,11 +77,11 @@ const canonica = new URL(Astro.url.pathname, Astro.site);
   </head>
   <body>
     <a class="saltar-contenido" href="#contenido">{t.ui.saltarContenido}</a>
-    <Header whatsappMensaje={whatsappMensaje} sinAlterno={sinAlterno} />
+    <Header whatsappMensaje={whatsappNumero ? t.whatsapp.mensajePorDefecto : whatsappMensaje} sinAlterno={sinAlterno} />
     <main id="contenido" tabindex="-1">
       <slot />
     </main>
     <Footer />
-    <WhatsappFlotante mensaje={whatsappMensaje} />
+    <WhatsappFlotante mensaje={whatsappMensaje} numero={whatsappNumero} />
   </body>
 </html>

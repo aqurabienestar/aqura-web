@@ -102,6 +102,7 @@ Menú: `Apnea ▾ (Cursos AIDA · Sesiones) | Janzu | Travesías | Equipos | Ser
 - [x] Fotos: registro central en `src/contenido/fotos.ts` (32 fotos). `/fotos` (interna, noindex) las lista por página. `FotoPendiente` falla en el build si pide una foto que no está registrada.
 - [x] Pulso Azul 2027 · 2026-12-09: `/pulso-azul` (página propia, no `/travesias/<slug>`). Campamento de freediving en San Andrés Isla con Daniela Zuluaga.
   - Datos en `travesias.ts` → `proximas`; también es la "Próxima travesía" del Home y de Travesías. Componente compartido `FichaTravesia`.
+  - WhatsApp de información de Pulso Azul (ficha, cierre y botón flotante): Daniela Zuluaga, `573122698808`, "Hola Dani, …". Header y footer siguen con el de AQURA. `Boton.numero` y `BaseLayout whatsappNumero` permiten otro número.
   - Pixel de Meta (ID 1866668087795423) solo en `src/pages/pulso-azul.astro`, vía `<slot name="head">` de `BaseLayout`.
   - Pendiente de Sergio: fechas, qué incluye, programa, precio, cupos, certificación y 3 fotos (`AQURA_TRAVESIAS_pulso-azul_01..03`).
 - [ ] Versión en inglés

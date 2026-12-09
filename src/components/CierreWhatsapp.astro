@@ -18,7 +18,7 @@ const [antes, despues] = acento ? titulo.split('{acento}') : [titulo, undefined]
     <h2 class="cierre__titulo">
       {antes}{acento && <span class="acento">{acento}</span>}{despues}
     </h2>
-    <BotonWhatsapp texto={boton.texto} mensaje={boton.mensaje} variante="claro" grande />
+    <BotonWhatsapp texto={boton.texto} mensaje={boton.mensaje} numero={boton.numero} variante="claro" grande />
   </div>
 </section>
 

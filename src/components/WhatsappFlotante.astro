@@ -4,14 +4,15 @@ import { enlaceWhatsapp, idiomaDesdeUrl, textos } from '../i18n';
 
 interface Props {
   mensaje: string;
+  numero?: string;
 }
 
-const { mensaje } = Astro.props;
+const { mensaje, numero } = Astro.props;
 const t = textos(idiomaDesdeUrl(Astro.url));
 ---
 <a
   class="wa-flotante"
-  href={enlaceWhatsapp(mensaje)}
+  href={enlaceWhatsapp(mensaje, numero)}
   target="_blank"
   rel="noopener"
   aria-label={`${t.ui.whatsappFlotante} ${t.ui.pestanaNueva}`}

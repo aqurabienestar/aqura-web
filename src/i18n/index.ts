@@ -74,6 +74,7 @@ export const menuFooter: ItemNav[] = [
 export const WHATSAPP_NUMERO = '573137882713';
 export const WHATSAPP_VISIBLE = '+57 313 788 2713';
 
-export function enlaceWhatsapp(mensaje: string): string {
-  return `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensaje)}`;
+/** numero: otro WhatsApp (solo dígitos, con indicativo). Por defecto, el de Sergio. */
+export function enlaceWhatsapp(mensaje: string, numero: string = WHATSAPP_NUMERO): string {
+  return `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`;
 }
