@@ -100,6 +100,10 @@ Menú: `Apnea ▾ (Cursos AIDA · Sesiones) | Janzu | Travesías | Equipos | Ser
   - Contenido en `src/contenido/es/janzu.ts`; secciones en `src/components/janzu/`. Precios ocultos por decisión de Sergio (`inversion.mostrarPrecios: false`): la web remite a WhatsApp.
   - Pendiente de Sergio: protocolo en embarazo, política de cancelación y vigencia del paquete, reescribir el texto poético con voz propia.
 - [x] Fotos: registro central en `src/contenido/fotos.ts` (32 fotos). `/fotos` (interna, noindex) las lista por página. `FotoPendiente` falla en el build si pide una foto que no está registrada.
+- [x] Pulso Azul 2027 · 2026-12-09: `/pulso-azul` (página propia, no `/travesias/<slug>`). Campamento de freediving en San Andrés Isla con Daniela Zuluaga.
+  - Datos en `travesias.ts` → `proximas`; también es la "Próxima travesía" del Home y de Travesías. Componente compartido `FichaTravesia`.
+  - Pixel de Meta (ID 1866668087795423) solo en `src/pages/pulso-azul.astro`, vía `<slot name="head">` de `BaseLayout`.
+  - Pendiente de Sergio: fechas, qué incluye, programa, precio, cupos, certificación y 3 fotos (`AQURA_TRAVESIAS_pulso-azul_01..03`).
 - [ ] Versión en inglés
 - [x] Publicación en Cloudflare Pages · 2026-11-23: `aqura-web.pages.dev`, se actualiza con cada push a `main` de `aqurabienestar/aqura-web` (repositorio público).
   - `src/sitio.mjs`: `URL_SITIO` y `BORRADOR` (true = noindex en todo el sitio; false al lanzar).

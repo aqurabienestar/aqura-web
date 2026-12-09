@@ -140,12 +140,22 @@ export interface Travesia {
   queSeHizo: string;
   fotoAlt: string;
   fotoArchivo: string;
+  /** Dirección propia (por ejemplo /pulso-azul). Sin ella va en /travesias/<slug>. */
+  ruta?: string;
+  /** Solo para travesías por venir: reemplaza "Qué se hizo". */
+  proxima?: {
+    descripcion: string;
+    bloques: Dato[];
+    boton: Boton;
+  };
 }
 
 export interface PaginaTravesias {
   meta: Meta;
   encabezado: EncabezadoDatos;
   proxima: ProximaTravesiaDatos;
+  /** Travesías por venir, cada una con su propia página. */
+  proximas: Travesia[];
   archivo: { titulo: string; items: Travesia[] };
   etiquetas: {
     tipo: string;

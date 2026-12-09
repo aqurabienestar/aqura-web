@@ -11,7 +11,7 @@ interface Props {
 const { travesia: t, etiquetas: e } = Astro.props;
 const idioma = idiomaDesdeUrl(Astro.url);
 ---
-<a class="tarjeta-travesia" href={rutaEn(idioma, `/travesias/${t.slug}`)}>
+<a class="tarjeta-travesia" href={rutaEn(idioma, t.ruta ?? `/travesias/${t.slug}`)}>
   <FotoPendiente archivo={t.fotoArchivo} class="tarjeta-travesia__foto" />
   <span class="tarjeta-travesia__tipo"><span class="sr-only">{e.tipo}: </span><Texto texto={t.tipo} /></span>
   <h3 class="tarjeta-travesia__nombre">{t.nombre}</h3>

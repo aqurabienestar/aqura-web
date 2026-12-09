@@ -157,6 +157,20 @@ export const fotos: Record<string, Foto> = {
     pagina: 'Travesías', seccion: 'Inmersión Pacífico (galería)',
     descripcion: 'Janzu o apnea durante la travesía', formato: 'horizontal',
   },
+  'AQURA_TRAVESIAS_pulso-azul_01': {
+    pagina: 'Travesías', seccion: 'Pulso Azul 2027 (portada de /pulso-azul)',
+    descripcion: 'El mar de San Andrés con apneístas: la imagen que vende el campamento',
+    formato: 'horizontal', nota: 'Es lo primero que ve quien llega desde el anuncio. Puede ser de la edición 2026.',
+  },
+  'AQURA_TRAVESIAS_pulso-azul_02': {
+    pagina: 'Travesías', seccion: 'Pulso Azul 2027 (galería)',
+    descripcion: 'Práctica en el agua: descenso por la cuerda o boya en el mar', formato: 'horizontal',
+  },
+  'AQURA_TRAVESIAS_pulso-azul_03': {
+    pagina: 'Travesías', seccion: 'Pulso Azul 2027 (galería)',
+    descripcion: 'El grupo del campamento, con Sergio y Daniela', formato: 'horizontal',
+    nota: 'Con permiso de quienes aparecen.',
+  },
   AQURA_TRAVESIAS_pacifico_03: {
     pagina: 'Travesías', seccion: 'Inmersión Pacífico (galería)',
     descripcion: 'Momento del grupo fuera del agua', formato: 'horizontal',

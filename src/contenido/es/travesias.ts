@@ -20,17 +20,48 @@ const travesias: PaginaTravesias = {
 
   proxima: {
     antetitulo: 'Próxima travesía',
-    titulo: pd,
+    titulo: 'Pulso Azul 2027',
     datos: [
-      { etiqueta: 'Fecha', valor: pd },
-      { etiqueta: 'Lugar', valor: pd },
-      { etiqueta: 'Tipo', valor: pd },
+      { etiqueta: 'Fecha', valor: '2027 · [POR DEFINIR]' },
+      { etiqueta: 'Lugar', valor: 'San Andrés Isla' },
+      { etiqueta: 'Tipo', valor: 'Campamento' },
     ],
     boton: {
       texto: 'Lista de espera por WhatsApp',
-      mensaje: 'Hola Sergio, quiero estar en la lista de espera de la próxima travesía.',
+      mensaje: 'Hola Sergio, quiero información sobre Pulso Azul 2027.',
     },
+    enlace: { texto: 'Ver Pulso Azul 2027', ruta: '/pulso-azul' },
   },
+
+  // Pedido de Sergio (2026-12-09). Lleva el pixel de Meta en src/pages/pulso-azul.astro.
+  proximas: [
+    {
+      slug: 'pulso-azul',
+      ruta: '/pulso-azul',
+      nombre: 'Pulso Azul 2027',
+      tipo: 'Campamento',
+      fecha: '2027 · [POR DEFINIR]',
+      lugar: 'San Andrés Isla',
+      conQuien: 'Sergio Mejía Martínez y Daniela Zuluaga',
+      certificacion: pd,
+      queSeHizo: '',
+      fotoAlt: 'Fotos de Pulso Azul',
+      fotoArchivo: 'AQURA_TRAVESIAS_pulso-azul_01',
+      proxima: {
+        descripcion: 'Campamento de freediving en San Andrés Isla, con Daniela Zuluaga.',
+        bloques: [
+          { etiqueta: 'Qué incluye', valor: pd },
+          { etiqueta: 'Programa', valor: pd },
+          { etiqueta: 'Precio', valor: pd },
+          { etiqueta: 'Cupos', valor: pd },
+        ],
+        boton: {
+          texto: 'Quiero información por WhatsApp',
+          mensaje: 'Hola Sergio, quiero información sobre Pulso Azul 2027.',
+        },
+      },
+    },
+  ],
 
   archivo: {
     titulo: 'Archivo 2026',

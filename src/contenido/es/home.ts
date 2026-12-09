@@ -63,17 +63,17 @@ const home: PaginaHome = {
 
   travesia: {
     antetitulo: 'Próxima travesía',
-    titulo: '[POR DEFINIR]',
+    titulo: 'Pulso Azul 2027',
     datos: [
-      { etiqueta: 'Fecha', valor: '[POR DEFINIR]' },
-      { etiqueta: 'Lugar', valor: '[POR DEFINIR]' },
-      { etiqueta: 'Tipo', valor: '[POR DEFINIR]' },
+      { etiqueta: 'Fecha', valor: '2027 · [POR DEFINIR]' },
+      { etiqueta: 'Lugar', valor: 'San Andrés Isla' },
+      { etiqueta: 'Tipo', valor: 'Campamento' },
     ],
     boton: {
       texto: 'Lista de espera por WhatsApp',
-      mensaje: 'Hola Sergio, quiero estar en la lista de espera de la próxima travesía.',
+      mensaje: 'Hola Sergio, quiero información sobre Pulso Azul 2027.',
     },
-    enlace: { texto: 'Ver todas las travesías', ruta: '/travesias' },
+    enlace: { texto: 'Ver Pulso Azul 2027', ruta: '/pulso-azul' },
   },
 
   equipos: {

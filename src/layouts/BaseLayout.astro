@@ -69,6 +69,8 @@ const canonica = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={descripcion} />
     <meta property="og:locale" content={idioma === 'es' ? 'es_CO' : 'en_US'} />
     <meta property="og:url" content={canonica} />
+    <!-- Códigos de una sola página, como el pixel de Meta de /pulso-azul -->
+    <slot name="head" />
   </head>
   <body>
     <a class="saltar-contenido" href="#contenido">{t.ui.saltarContenido}</a>
