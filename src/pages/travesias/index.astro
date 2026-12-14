@@ -11,6 +11,17 @@ import t from '../../contenido/es/travesias';
   <!-- Arriba: la próxima travesía, para que la página no se vea inactiva -->
   <ProximaTravesia datos={t.proxima} destacada />
 
+  <section class="seccion archivo" aria-labelledby="t-proximas">
+    <div class="contenedor">
+      <h2 id="t-proximas">{t.tituloProximas}</h2>
+      <ul class="archivo__grid">
+        {t.proximas.map((item) => (
+          <li><TarjetaTravesia travesia={item} etiquetas={t.etiquetas} /></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
   <section class="seccion archivo" aria-labelledby="t-archivo">
     <div class="contenedor">
       <h2 id="t-archivo">{t.archivo.titulo}</h2>

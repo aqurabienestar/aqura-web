@@ -17,6 +17,7 @@ const en: Diccionario = {
     sergio: 'Sergio',
     bitacora: 'Logbook',
     contacto: 'Contact',
+    privacidad: 'Privacy',
   },
   ui: {
     saltarContenido: 'Skip to content',

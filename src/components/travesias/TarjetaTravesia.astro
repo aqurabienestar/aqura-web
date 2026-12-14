@@ -12,7 +12,9 @@ const { travesia: t, etiquetas: e } = Astro.props;
 const idioma = idiomaDesdeUrl(Astro.url);
 ---
 <a class="tarjeta-travesia" href={rutaEn(idioma, t.ruta ?? `/travesias/${t.slug}`)}>
-  <FotoPendiente archivo={t.fotoArchivo} class="tarjeta-travesia__foto" />
+  {t.imagen
+    ? <img class="tarjeta-travesia__foto tarjeta-travesia__img" src={t.imagen.src} alt={t.imagen.alt} width={t.imagen.w} height={t.imagen.h} loading="lazy" decoding="async" />
+    : <FotoPendiente archivo={t.fotoArchivo} class="tarjeta-travesia__foto" />}
   <span class="tarjeta-travesia__tipo"><span class="sr-only">{e.tipo}: </span><Texto texto={t.tipo} /></span>
   <h3 class="tarjeta-travesia__nombre">{t.nombre}</h3>
   <p class="tarjeta-travesia__datos">
@@ -41,6 +43,7 @@ const idioma = idiomaDesdeUrl(Astro.url);
   }
   .tarjeta-travesia:hover { border-color: var(--color-aqua); transform: translateY(-3px); color: var(--color-texto); }
   .tarjeta-travesia :global(.tarjeta-travesia__foto) { margin-bottom: var(--espacio-4); }
+  .tarjeta-travesia__img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radio-md); }
 
   .tarjeta-travesia__tipo {
     margin-bottom: var(--espacio-4);

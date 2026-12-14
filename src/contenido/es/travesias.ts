@@ -22,7 +22,7 @@ const travesias: PaginaTravesias = {
     antetitulo: 'Próxima travesía',
     titulo: 'Pulso Azul 2027',
     datos: [
-      { etiqueta: 'Fecha', valor: '2027 · [POR DEFINIR]' },
+      { etiqueta: 'Fecha', valor: '21–28 de mayo de 2027' },
       { etiqueta: 'Lugar', valor: 'San Andrés Isla' },
       { etiqueta: 'Tipo', valor: 'Campamento' },
     ],
@@ -33,37 +33,25 @@ const travesias: PaginaTravesias = {
     enlace: { texto: 'Ver Pulso Azul 2027', ruta: '/pulso-azul' },
   },
 
-  // Pedido de Sergio (2026-12-09). Lleva el pixel de Meta en src/pages/pulso-azul.astro.
+  // Pulso Azul · Freediving Camp 2027: página propia en /pulso-azul (datos de pago en pulso-azul.data.json)
   proximas: [
     {
       slug: 'pulso-azul',
       ruta: '/pulso-azul',
-      nombre: 'Pulso Azul 2027',
+      nombre: 'Pulso Azul · Freediving Camp 2027',
       tipo: 'Campamento',
-      fecha: '2027 · [POR DEFINIR]',
+      fecha: '21–28 de mayo de 2027',
       lugar: 'San Andrés Isla',
-      conQuien: 'Sergio Mejía Martínez y Daniela Zuluaga',
-      certificacion: pd,
+      conQuien: 'Daniela Zuluaga y Sergio Mejía',
+      certificacion: 'No',
       queSeHizo: '',
-      fotoAlt: 'Fotos de Pulso Azul',
-      fotoArchivo: 'AQURA_TRAVESIAS_pulso-azul_01',
-      proxima: {
-        descripcion: 'Campamento de freediving en San Andrés Isla, con Daniela Zuluaga.',
-        bloques: [
-          { etiqueta: 'Qué incluye', valor: pd },
-          { etiqueta: 'Programa', valor: pd },
-          { etiqueta: 'Precio', valor: pd },
-          { etiqueta: 'Cupos', valor: pd },
-        ],
-        // Información de Pulso Azul: WhatsApp de Daniela Zuluaga (pedido de Sergio, 2026-12-09)
-        boton: {
-          texto: 'Quiero información por WhatsApp',
-          mensaje: 'Hola Dani, quiero información sobre Pulso Azul 2027.',
-          numero: '573122698808',
-        },
-      },
+      fotoAlt: 'Dos personas saludan desde el mar al atardecer',
+      fotoArchivo: '',
+      imagen: { src: '/pulso-azul/fotos/que-es.webp', alt: 'Dos personas saludan desde el mar al atardecer', w: 1120, h: 1400 },
     },
   ],
+
+  tituloProximas: 'Próximas travesías',
 
   archivo: {
     titulo: 'Archivo 2026',

@@ -1,0 +1,96 @@
+---
+// Precio y pagos (brief 5.8). Todo lo de pago se ve aquí, sin depender del formulario.
+// Valores: pulso-azul.data.json. El navegador corrige la etapa con el GET en vivo.
+import IconoWhatsapp from '../IconoWhatsapp.astro';
+import { cop, enlaceWa, fecha, type ClaveDeposito, type DatosPulsoAzul, type Etapa } from '../../lib/pulso-azul';
+import type { ContenidoPulsoAzul } from '../../contenido/es/pulso-azul';
+
+interface Props { c: ContenidoPulsoAzul; d: DatosPulsoAzul; etapa: Etapa; claveDep: ClaveDeposito }
+const { c, d, etapa, claveDep } = Astro.props;
+const p = c.precio;
+const iEtapa = d.etapas.findIndex((e) => e.id === etapa.id);
+const segunda = fecha(d.deposito.fechaSegundaCuota);
+const [aS, mS, dS] = d.deposito.fechaSegundaCuota.split('-').map(Number);
+const despuesSegunda = fecha(new Date(Date.UTC(aS, mS - 1, dS + 1)).toISOString().slice(0, 10));
+const filas = (Object.keys(d.deposito.valores) as ClaveDeposito[]).map((k) => ({
+  clave: k,
+  etiqueta: p.filasDeposito[k].replace('{segundaCuota}', segunda).replace('{despuesSegunda}', despuesSegunda),
+  valor: d.deposito.valores[k],
+  bold: d.deposito.valoresConBold[k],
+}));
+const n = d.pagos.nacional;
+const b = d.pagos.bold;
+---
+<section class="pa-seccion" id="precio" data-depth="profundo" data-nombre={p.nombre} aria-labelledby="pa-t-precio">
+  <div class="pa-contenedor">
+    <h2 id="pa-t-precio" class="pa-h2 pa-emerge">{p.titulo}</h2>
+
+    <ol class="pa-etapas">
+      {d.etapas.map((e, i) => (
+        <li class:list={['pa-etapa pa-superficie', { 'pa-etapa--ahora': i === iEtapa, 'pa-etapa--pasada': i < iEtapa }]} data-pa-etapa={e.id}>
+          <span class="pa-etapa__ahora">{p.ahora}</span>
+          <h3 class="pa-etapa__nombre">{e.nombre}</h3>
+          <p class="pa-etapa__precio">{cop(e.precio)}</p>
+          <p class="pa-etapa__hasta">{e.texto}</p>
+        </li>
+      ))}
+    </ol>
+
+    <div class="pa-precio__avisos">
+      <p>{d.evento.dias} días y {d.evento.noches} noches. {p.nota}</p>
+      <p class="pa-precio__cupos" data-pa-cupos aria-live="polite"></p>
+      <p>{p.exalumno}</p>
+    </div>
+
+    <div class="pa-comoPagas pa-superficie">
+      <h3 class="pa-h3">{p.comoPagasTitulo}</h3>
+      <ul>
+        <li>
+          <strong>Separas tu cupo con el {d.deposito.porcentaje} % ({d.deposito.porcentajeDesde16Marzo} % si te inscribes después del {segunda}).</strong>
+          <table class="pa-tabla">
+            <caption class="sr-only">Depósito por etapa</caption>
+            <thead><tr><th scope="col">Etapa</th><th scope="col">{p.tablaDeposito}</th><th scope="col">{p.tablaBold} (+{Math.round(b.comision * 100)} %)</th></tr></thead>
+            <tbody>
+              {filas.map((f) => (
+                <tr class:list={{ 'pa-fila--ahora': f.clave === claveDep }} data-pa-fila={f.clave}>
+                  <th scope="row" style="font-weight: inherit;">{f.etiqueta}</th>
+                  <td>{cop(f.valor)}</td>
+                  <td>{cop(f.bold)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </li>
+        <li><strong>El resto, antes del {fecha(d.deposito.saldoHasta)}.</strong> Puedes pagarlo en una o dos cuotas, o todo de una vez.</li>
+        <li><strong>Mínimo {d.evento.minimoParaConfirmar} personas al {fecha(d.evento.fechaMinimo)}.</strong> Si no llegamos, te devolvemos todo.</li>
+      </ul>
+    </div>
+
+    <h3 class="pa-h3" style="margin-top: 2.5rem;">{p.formasTitulo}</h3>
+    <div class="pa-formas">
+      <div class="pa-forma pa-superficie">
+        <h3><span aria-hidden="true">💦 </span>{n.titulo}</h3>
+        <p class="pa-forma__dato">{n.titular} · {n.documento}</p>
+        <p class="pa-forma__dato">{n.banco} — {n.tipoCuenta}</p>
+        <p class="pa-forma__cuenta">{n.numeroCuenta}</p>
+        <button type="button" class="pa-boton pa-boton--oscuro" data-pa-copiar={n.numeroCuenta} data-copiado={p.copiado}>{p.copiar}</button>
+      </div>
+      <div class="pa-forma pa-superficie">
+        <h3><span aria-hidden="true">🌀 </span>{b.titulo}</h3>
+        <span class="pa-forma__comision">{b.etiqueta}</span>
+        <p>{b.nota}</p>
+        <p>{p.depositoBold} <span class="pa-forma__deposito" data-pa-deposito-bold>{cop(d.deposito.valoresConBold[claveDep])}</span></p>
+        <a class="pa-boton pa-boton--oscuro" href={b.url} target="_blank" rel="noopener">{p.pagarBold}<span class="sr-only"> (se abre en una pestaña nueva)</span></a>
+      </div>
+    </div>
+    <p style="margin-top: 1.25rem;">{p.comprobante}</p>
+    <a class="pa-boton pa-boton--borde" href={enlaceWa(d.whatsapp.numero, d.whatsapp.mensajeComprobante)} target="_blank" rel="noopener">
+      <IconoWhatsapp />{p.comprobanteBoton}<span class="sr-only"> (WhatsApp, se abre en una pestaña nueva)</span>
+    </a>
+
+    <div class="pa-precio__cierre">
+      <a class="pa-boton pa-boton--coral" href="#inscripcion" data-pa-coral>{c.hero.cupo}</a>
+      <span>Máximo {d.evento.cuposTotales} personas.</span>
+    </div>
+  </div>
+</section>

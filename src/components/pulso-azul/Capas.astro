@@ -1,0 +1,18 @@
+---
+// Capas fijas del movimiento (brief 4b): fondo que se oscurece, cáusticos, partículas,
+// profundímetro, tinte de "Escucha tu pulso" y el botón boya "Quiero mi cupo".
+import type { ContenidoPulsoAzul } from '../../contenido/es/pulso-azul';
+interface Props { c: ContenidoPulsoAzul }
+const { c } = Astro.props;
+---
+<div class="pa-fondo" data-pa-fondo aria-hidden="true">
+  <canvas class="pa-causticos" data-pa-causticos></canvas>
+  <canvas class="pa-particulas" data-pa-particulas></canvas>
+</div>
+<div class="pa-tinte" data-pa-tinte aria-hidden="true"></div>
+<div class="pa-profundimetro" data-pa-profundimetro aria-hidden="true">
+  <span class="pa-profundimetro__barra"></span>
+  <span class="pa-profundimetro__linea"></span>
+  <span class="pa-profundimetro__punto"><span class="pa-profundimetro__texto"><b>0 m</b><span>Superficie</span></span></span>
+</div>
+<a class="pa-boton pa-boton--coral pa-boya" href="#inscripcion" data-pa-boya tabindex="-1">{c.hero.cupo}</a>

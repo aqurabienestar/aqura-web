@@ -1,0 +1,62 @@
+---
+import Foto from './Foto.astro';
+// Hospedaje (5.9), requisitos (5.10) y política de cancelación (5.11)
+import { cop, fecha, type DatosPulsoAzul } from '../../lib/pulso-azul';
+import type { ContenidoPulsoAzul } from '../../contenido/es/pulso-azul';
+
+interface Props { c: ContenidoPulsoAzul; d: DatosPulsoAzul }
+const { c, d } = Astro.props;
+const h = c.hospedaje;
+const r = c.requisitos;
+const x = c.cancelacion;
+---
+<section class="pa-seccion" id="hospedaje" data-depth="profundo" data-nombre={h.nombre} aria-labelledby="pa-t-hospedaje">
+  <div class="pa-contenedor pa-hospedaje__grid">
+    <figure class="pa-hospedaje__foto pa-aparece" style="margin: 0;">
+      <Foto class="pa-foto" src={h.foto.src} alt={h.foto.alt} width={h.foto.w} height={h.foto.h} />
+    </figure>
+    <div>
+      <h2 id="pa-t-hospedaje" class="pa-h2 pa-emerge">{h.titulo}</h2>
+      <p class="pa-lead">{h.texto}</p>
+      <h3 class="pa-h3">{h.parejaTitulo}</h3>
+      <p>
+        Puedes pedir habitación privada en el formulario, con suplemento desde {cop(d.hospedaje.privadaDesde)} por persona.
+        Sujeta a disponibilidad: te confirmamos a más tardar el {fecha(d.hospedaje.confirmacionPrivada)}.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="pa-seccion" id="requisitos" data-depth="profundo" data-nombre={r.nombre} aria-labelledby="pa-t-requisitos">
+  <div class="pa-contenedor">
+    <h2 id="pa-t-requisitos" class="pa-h2 pa-emerge">{r.titulo}</h2>
+    <div class="pa-requisitos">
+      {r.bloques.map((b) => (
+        <div class="pa-superficie"><h3>{b.titulo}</h3><p>{b.texto}</p></div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="pa-seccion" id="cancelacion" data-depth="profundo" data-nombre={x.nombre} aria-labelledby="pa-t-cancelacion">
+  <div class="pa-contenedor">
+    <div class="pa-superficie pa-cancelacion" style="max-width: 46rem;">
+      <h2 id="pa-t-cancelacion" class="pa-h2">{x.titulo}</h2>
+      <p>{x.intro}</p>
+      <h3 class="pa-h3" style="font-size: 1.25rem; line-height: 1.75rem;">{x.siCancelasTitulo}</h3>
+      <ul class="pa-cancelacion__fechas">
+        {x.siCancelas.map((s) => (
+          <li><strong>{s.cuando}</strong><span>{s.aclaracion}</span><p style="margin: .25rem 0 0;">{s.texto}</p></li>
+        ))}
+        <li><strong>{x.ceder.titulo}</strong><p style="margin: .25rem 0 0;">{x.ceder.texto}</p></li>
+      </ul>
+      <details>
+        <summary>{x.masResumen}</summary>
+        <dl>
+          {x.mas.map((m) => (<><dt>{m.titulo}</dt><dd>{m.texto}</dd></>))}
+        </dl>
+      </details>
+      <p style="margin: 1.25rem 0 0; font-weight: 700;">{x.acepta}</p>
+    </div>
+  </div>
+</section>

@@ -65,7 +65,7 @@ const home: PaginaHome = {
     antetitulo: 'Próxima travesía',
     titulo: 'Pulso Azul 2027',
     datos: [
-      { etiqueta: 'Fecha', valor: '2027 · [POR DEFINIR]' },
+      { etiqueta: 'Fecha', valor: '21–28 de mayo de 2027' },
       { etiqueta: 'Lugar', valor: 'San Andrés Isla' },
       { etiqueta: 'Tipo', valor: 'Campamento' },
     ],

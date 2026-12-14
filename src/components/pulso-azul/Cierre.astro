@@ -1,0 +1,37 @@
+---
+import Foto from './Foto.astro';
+// Preguntas frecuentes (5.13) y cierre (5.14)
+import IconoWhatsapp from '../IconoWhatsapp.astro';
+import { enlaceWa, type DatosPulsoAzul } from '../../lib/pulso-azul';
+import type { ContenidoPulsoAzul } from '../../contenido/es/pulso-azul';
+
+interface Props { c: ContenidoPulsoAzul; d: DatosPulsoAzul }
+const { c, d } = Astro.props;
+const q = c.preguntas;
+const x = c.cierre;
+---
+<section class="pa-seccion" id="preguntas" data-depth="abismo" data-nombre={q.nombre} aria-labelledby="pa-t-preguntas">
+  <div class="pa-contenedor pa-faq">
+    <h2 id="pa-t-preguntas" class="pa-h2 pa-emerge">{q.titulo}</h2>
+    {q.items.map((i) => (
+      <details><summary>{i.pregunta}</summary><p>{i.respuesta}</p></details>
+    ))}
+  </div>
+</section>
+
+<section class="pa-cierre" data-depth="abismo" data-nombre={x.nombre} aria-label="Cierre">
+  <div class="pa-cierre__fondo" aria-hidden="true">
+    <Foto src={x.foto.src} alt="" width={x.foto.w} height={x.foto.h} />
+  </div>
+  <div class="pa-contenedor pa-cierre__contenido">
+    <img class="pa-cierre__firma" src="/pulso-azul/marca/PulsoAzul_firma_color.svg" alt="Pulso Azul · Freediving Camp" width="2189" height="1276" loading="lazy" />
+    <p class="pa-h2 pa-emerge" style="margin: 0;">{x.frase}</p>
+    <div class="pa-cierre__botones">
+      <a class="pa-boton pa-boton--coral" href="#inscripcion" data-pa-coral>{c.hero.cupo}</a>
+      <a class="pa-boton pa-boton--borde" href={enlaceWa(d.whatsapp.numero, d.whatsapp.mensajeInfo)} target="_blank" rel="noopener">
+        <IconoWhatsapp />WhatsApp<span class="sr-only"> (se abre en una pestaña nueva)</span>
+      </a>
+    </div>
+    <p class="pa-cierre__travesia">{x.travesia[0]}<a href="/travesias">{x.travesia[1]}</a>{x.travesia[2]}</p>
+  </div>
+</section>

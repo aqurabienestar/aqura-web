@@ -100,11 +100,15 @@ Menú: `Apnea ▾ (Cursos AIDA · Sesiones) | Janzu | Travesías | Equipos | Ser
   - Contenido en `src/contenido/es/janzu.ts`; secciones en `src/components/janzu/`. Precios ocultos por decisión de Sergio (`inversion.mostrarPrecios: false`): la web remite a WhatsApp.
   - Pendiente de Sergio: protocolo en embarazo, política de cancelación y vigencia del paquete, reescribir el texto poético con voz propia.
 - [x] Fotos: registro central en `src/contenido/fotos.ts` (32 fotos). `/fotos` (interna, noindex) las lista por página. `FotoPendiente` falla en el build si pide una foto que no está registrada.
-- [x] Pulso Azul 2027 · 2026-12-09: `/pulso-azul` (página propia, no `/travesias/<slug>`). Campamento de freediving en San Andrés Isla con Daniela Zuluaga.
-  - Datos en `travesias.ts` → `proximas`; también es la "Próxima travesía" del Home y de Travesías. Componente compartido `FichaTravesia`.
-  - WhatsApp de información de Pulso Azul (ficha, cierre y botón flotante): Daniela Zuluaga, `573122698808`, "Hola Dani, …". Header y footer siguen con el de AQURA. `Boton.numero` y `BaseLayout whatsappNumero` permiten otro número.
-  - Pixel de Meta (ID 1866668087795423) solo en `src/pages/pulso-azul.astro`, vía `<slot name="head">` de `BaseLayout`.
-  - Pendiente de Sergio: fechas, qué incluye, programa, precio, cupos, certificación y 3 fotos (`AQURA_TRAVESIAS_pulso-azul_01..03`).
+- [x] Pulso Azul · Freediving Camp 2027 · 2026-12-14: `/pulso-azul`, construida desde `BRIEF_pulso-azul.md` v2 (marca propia: Poppins y colores de Pulso Azul).
+  - Datos editables (precios, fechas, pagos, links, bios, `formUrl`, píxeles): `public/pulso-azul/pulso-azul.data.json`. Textos: `src/contenido/es/pulso-azul.ts`. Cálculos compartidos: `src/lib/pulso-azul.ts`.
+  - Secciones en `src/components/pulso-azul/`; estilos en `src/styles/pulso-azul.css`; JS propio (~18 KB, sin librerías) en `src/scripts/pulso-azul/`.
+  - Formulario → Google Apps Script (`formUrl`): POST con URLSearchParams y GET al cargar para etapa y cupos. Los `name` deben coincidir con el script.
+  - Píxeles de Meta 1633613264737969 y 1866668087795423 (eventos PageView, Contact, Lead, InitiateCheckout). El script de Meta se descarga cuando la página ya cargó; los eventos quedan en cola.
+  - WhatsApp de esta página: Daniela (`573122698808`). Header y footer siguen con el de AQURA.
+  - Rendimiento: las secciones usan `content-visibility` hasta que alguien salta con `#` (entonces se dibuja todo); fotos bajo el pliegue con `Foto.astro` (carga al acercarse); el movimiento arranca cuando el navegador queda libre.
+  - Pendiente `[[CONFIRMAR]]`: itinerario 2027, noche de la cena de cierre, línea de Siloe Cove, frase "travesía de AQURA", tarifa del bungalow.
+- [x] `/privacidad` (texto de `src/contenido/es/privacidad.md`), enlazada en el footer y en el formulario de Pulso Azul.
 - [ ] Versión en inglés
 - [x] Publicación en Cloudflare Pages · 2026-11-23: `aqura-web.pages.dev`, se actualiza con cada push a `main` de `aqurabienestar/aqura-web` (repositorio público).
   - `src/sitio.mjs`: `URL_SITIO` y `BORRADOR` (true = noindex en todo el sitio; false al lanzar).

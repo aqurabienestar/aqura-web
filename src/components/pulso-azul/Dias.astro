@@ -1,0 +1,54 @@
+---
+import Foto from './Foto.astro';
+import type { ContenidoPulsoAzul } from '../../contenido/es/pulso-azul';
+
+interface Props { c: ContenidoPulsoAzul }
+const { c } = Astro.props;
+const x = c.dias;
+
+// Perfil de inmersión: baja hasta el día 5 y vuelve a subir (brief 4b, punto 6)
+const W = 1000, H = 240, X0 = 50, Y0 = 30, PASO = (W - 2 * X0) / (x.items.length - 1);
+const puntos = x.items.map((d, i) => ({ n: d.n, nombre: d.nombre, x: X0 + i * PASO, y: Y0 + d.profundidad * (H - Y0 - 30) }));
+const trazo = `M 0 ${Y0} L ${puntos.map((p) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' L ')} L ${W} ${Y0}`;
+---
+<section class="pa-seccion" id="dias" data-depth="turquesa" data-nombre={x.nombre} aria-labelledby="pa-t-dias">
+  <div class="pa-contenedor">
+    <div class="pa-dias__cabeza">
+      <h2 id="pa-t-dias" class="pa-h2 pa-emerge">{x.titulo}</h2>
+      <p class="pa-franja">{x.texto}</p>
+    </div>
+
+    <!-- Escritorio: perfil de inmersión que se dibuja con el scroll -->
+    <div class="pa-perfil" data-pa-perfil>
+      <svg viewBox={`0 -10 ${W} ${H + 20}`} role="group" aria-label="Perfil de inmersión de la semana">
+        <line class="pa-perfil__superficie" x1="0" y1={Y0} x2={W} y2={Y0} stroke-width="1.5" />
+        <path class="pa-perfil__guia" d={trazo} fill="none" stroke-width="2" />
+        <path class="pa-perfil__trazo" d={trazo} fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" data-pa-trazo />
+        {puntos.map((p) => (
+          <g class="pa-perfil__nodo" data-pa-nodo={p.n} tabindex="0" role="button" aria-label={`Día ${p.n}: ${p.nombre}`}>
+            <circle cx={p.x} cy={p.y} r="11" />
+            <text x={p.x} y={p.y < 140 ? p.y + 34 : p.y - 20} text-anchor="middle">{p.n}</text>
+          </g>
+        ))}
+        <circle class="pa-perfil__buzo" r="7" cx="0" cy={Y0} data-pa-buzo />
+      </svg>
+    </div>
+
+    <ol class="pa-dias__lista">
+      {x.items.map((d) => (
+        <li class={`pa-dia pa-dia--${d.fondo}`} id={`pa-dia-${d.n}`} data-pa-dia={d.n}>
+          <div class="pa-dia__foto">
+            <Foto class="pa-foto" src={`/pulso-azul/fotos/${d.foto}.webp`} alt={d.alt} width={960} height={1200} />
+          </div>
+          <div class="pa-dia__cuerpo">
+            <span class="pa-dia__etiqueta">Día {d.n} · {d.nombre} · {d.fecha}</span>
+            <h3 class="pa-dia__intencion">{d.intencion}</h3>
+            <p class="pa-dia__practicas">{d.practicas}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <p class="pa-dias__nota"><span class="pa-franja pa-nota">{x.nota}</span></p>
+  </div>
+</section>

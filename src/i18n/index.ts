@@ -67,6 +67,7 @@ export const menuFooter: ItemNav[] = [
   { clave: 'equipos', ruta: '/equipos' },
   { clave: 'bitacora', ruta: '/bitacora' },
   { clave: 'contacto', ruta: '/contacto' },
+  { clave: 'privacidad', ruta: '/privacidad' },
 ];
 
 // ---------------- WhatsApp ----------------

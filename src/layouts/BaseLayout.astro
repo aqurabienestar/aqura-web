@@ -25,6 +25,14 @@ interface Props {
   noIndexar?: boolean;
   /** Si la página aún no existe en el otro idioma, no se anuncia el alterno. */
   sinAlterno?: boolean;
+  /** Título completo, sin agregar " · AQURA" (páginas con marca propia, como /pulso-azul). */
+  tituloExacto?: string;
+  /** Imagen para compartir (Open Graph y Twitter), 1200 × 630. */
+  imagenOg?: string;
+  /** Íconos propios: { 32, 180 } en PNG y color del tema. */
+  iconos?: { png32: string; png180: string; tema: string };
+  /** false en páginas que no usan Qartella arriba del pliegue (como /pulso-azul). */
+  precargarQartella?: boolean;
 }
 
 const idioma = idiomaDesdeUrl(Astro.url);
@@ -36,9 +44,13 @@ const {
   whatsappNumero,
   noIndexar = false,
   sinAlterno = false,
+  tituloExacto,
+  imagenOg,
+  iconos,
+  precargarQartella = true,
 } = Astro.props;
 
-const tituloCompleto = titulo ? `${titulo} · ${t.meta.tituloSitio}` : t.meta.tituloSitio;
+const tituloCompleto = tituloExacto ? tituloExacto : titulo ? `${titulo} · ${t.meta.tituloSitio}` : t.meta.tituloSitio;
 const base = rutaBase(Astro.url.pathname);
 const canonica = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -59,12 +71,12 @@ const canonica = new URL(Astro.url.pathname, Astro.site);
       </>
     )}
 
-    <meta name="theme-color" content="#00687A" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
+    <meta name="theme-color" content={iconos?.tema ?? '#00687A'} />
+    <link rel="icon" type="image/png" sizes="32x32" href={iconos?.png32 ?? '/favicon/favicon-32.png'} />
+    <link rel="apple-touch-icon" sizes="180x180" href={iconos?.png180 ?? '/favicon/apple-touch-icon.png'} />
     <link rel="manifest" href="/site.webmanifest" />
 
-    <link rel="preload" href="/fonts/Qartella-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    {precargarQartella && <link rel="preload" href="/fonts/Qartella-Regular.woff2" as="font" type="font/woff2" crossorigin />}
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="AQURA" />
@@ -72,6 +84,17 @@ const canonica = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={descripcion} />
     <meta property="og:locale" content={idioma === 'es' ? 'es_CO' : 'en_US'} />
     <meta property="og:url" content={canonica} />
+    {imagenOg && (
+      <>
+        <meta property="og:image" content={new URL(imagenOg, Astro.site)} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={tituloCompleto} />
+        <meta name="twitter:description" content={descripcion} />
+        <meta name="twitter:image" content={new URL(imagenOg, Astro.site)} />
+      </>
+    )}
     <!-- Códigos de una sola página, como el pixel de Meta de /pulso-azul -->
     <slot name="head" />
   </head>

@@ -1,41 +1,122 @@
 ---
-// Pulso Azul 2027: página de destino de la pauta. Lleva el pixel de Meta (solo esta página).
-import BaseLayout from '../layouts/BaseLayout.astro';
-import FichaTravesia from '../components/travesias/FichaTravesia.astro';
-import CierreWhatsapp from '../components/CierreWhatsapp.astro';
-import t from '../contenido/es/travesias';
+// Pulso Azul · Freediving Camp 2027 (brief v2, 2026-12-14). Página de destino de la pauta.
+// Datos editables: public/pulso-azul/pulso-azul.data.json · Textos: src/contenido/es/pulso-azul.ts
+import '@fontsource/poppins/latin-400.css';
+import '@fontsource/poppins/latin-500.css';
+import '@fontsource/poppins/latin-700.css';
+import '../styles/pulso-azul.css';
 
-const v = t.proximas.find((travesia) => travesia.ruta === '/pulso-azul');
-if (!v || !v.proxima) throw new Error('Falta Pulso Azul en src/contenido/es/travesias.ts');
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Capas from '../components/pulso-azul/Capas.astro';
+import Hero from '../components/pulso-azul/Hero.astro';
+import QueEs from '../components/pulso-azul/QueEs.astro';
+import Destino from '../components/pulso-azul/Destino.astro';
+import Dias from '../components/pulso-azul/Dias.astro';
+import Vivir from '../components/pulso-azul/Vivir.astro';
+import Facilitan from '../components/pulso-azul/Facilitan.astro';
+import Precio from '../components/pulso-azul/Precio.astro';
+import Estancia from '../components/pulso-azul/Estancia.astro';
+import Inscripcion from '../components/pulso-azul/Inscripcion.astro';
+import Cierre from '../components/pulso-azul/Cierre.astro';
+
+import datos from '../../public/pulso-azul/pulso-azul.data.json';
+import c from '../contenido/es/pulso-azul';
+import { claveDeposito, etapaPorFecha, hoyBogota, type DatosPulsoAzul } from '../lib/pulso-azul';
+
+const d = datos as DatosPulsoAzul;
+const hoy = hoyBogota();
+const etapa = etapaPorFecha(d, hoy);
+const claveDep = claveDeposito(d, etapa, hoy);
+
+// Datos y textos que usa el JS (un solo lugar: el JSON y el archivo de contenido)
+const x = c.inscripcion;
+const arranque = {
+  d,
+  t: {
+    errores: x.errores, confirmacion: x.confirmacion, enviar: x.enviar, enviando: x.enviando,
+    copiar: c.precio.copiar, copiado: c.precio.copiado, pagarBold: c.precio.pagarBold,
+    hospedajeBase: x.campos.hospedajes[0], medioBold: x.campos.mediosPago[1],
+  },
+};
+const json = (o: unknown) => JSON.stringify(o).replace(/</g, '\\u003c');
+
+// Schema.org Event con la etapa vigente
+const evento = {
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: d.evento.nombre,
+  description: c.meta.descripcion,
+  startDate: d.evento.inicio,
+  endDate: d.evento.fin,
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  eventStatus: 'https://schema.org/EventScheduled',
+  location: { '@type': 'Place', name: 'Siloe Cove', address: { '@type': 'PostalAddress', addressLocality: 'San Andrés Isla', addressCountry: 'CO' } },
+  image: [new URL('/pulso-azul/og-pulso-azul.jpg', Astro.site).href],
+  organizer: { '@type': 'Organization', name: 'AQURA', url: Astro.site?.href },
+  performer: d.facilitan.map((p) => ({ '@type': 'Person', name: p.nombre })),
+  offers: {
+    '@type': 'Offer', name: etapa.nombre, price: etapa.precio, priceCurrency: 'COP',
+    availability: 'https://schema.org/InStock', url: new URL('/pulso-azul/', Astro.site).href,
+    ...(etapa.hasta ? { validThrough: etapa.hasta } : {}),
+  },
+};
 ---
 <BaseLayout
-  titulo={v.nombre}
-  descripcion={`${v.nombre}. ${v.proxima.descripcion}`}
-  whatsappMensaje={v.proxima.boton.mensaje}
-  whatsappNumero={v.proxima.boton.numero}
+  tituloExacto={c.meta.titulo}
+  descripcion={c.meta.descripcion}
+  whatsappMensaje={d.whatsapp.mensajeInfo}
+  whatsappNumero={d.whatsapp.numero}
+  imagenOg="/pulso-azul/og-pulso-azul.jpg"
+  iconos={{ png32: '/pulso-azul/marca/favicon-32.png', png180: '/pulso-azul/marca/favicon-180.png', tema: '#092E46' }}
   sinAlterno
+  precargarQartella={false}
 >
   <Fragment slot="head">
-    <!-- Meta Pixel Code -->
-    <script is:inline>
+    <link rel="preload" href="/pulso-azul/video/hero-loop-movil-poster.webp" as="image" type="image/webp" fetchpriority="high" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/pulso-azul/marca/favicon-512.png" />
+    <!-- Meta Pixel Code: AQURA Web y PULSO AZUL Web (pulso-azul.data.json → pixeles) -->
+    <script is:inline define:vars={{ pixeles: d.pixeles }}>
     !function(f,b,e,v,n,t,s)
     {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
     n.callMethod.apply(n,arguments):n.queue.push(arguments)};
     if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
     n.queue=[];t=b.createElement(e);t.async=!0;
     t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    // El script de Meta se descarga cuando la página ya cargó y el navegador quedó libre (no retrasa el primer
+    // pintado). Mientras tanto los eventos (PageView, Contact…) quedan en cola y se envían al llegar el script.
+    var cargar=function(){s.parentNode.insertBefore(t,s)};
+    var libre=function(){'requestIdleCallback' in f?f.requestIdleCallback(cargar,{timeout:2500}):setTimeout(cargar,1200)};
+    if(b.readyState==='complete')libre();else f.addEventListener('load',libre)}(window, document,'script',
     'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '1866668087795423');
+    pixeles.forEach(function (id) { fbq('init', id); });
     fbq('track', 'PageView');
     </script>
     <!-- End Meta Pixel Code -->
+    <script type="application/ld+json" set:html={json(evento)} />
+    <noscript><style>.pa img[data-src] { display: none; }</style></noscript>
   </Fragment>
 
-  <noscript><img height="1" width="1" style="display:none" alt=""
-  src="https://www.facebook.com/tr?id=1866668087795423&ev=PageView&noscript=1"
-  /></noscript>
+  {d.pixeles.map((id) => (
+    <noscript><img height="1" width="1" style="display:none" alt="" src={`https://www.facebook.com/tr?id=${id}&ev=PageView&noscript=1`} /></noscript>
+  ))}
 
-  <FichaTravesia travesia={v} etiquetas={t.etiquetas} />
-  <CierreWhatsapp titulo={v.nombre} boton={v.proxima.boton} />
+  <div class="pa">
+    <Capas c={c} />
+    <Hero c={c} d={d} etapa={etapa} />
+    <QueEs c={c} />
+    <Destino c={c} />
+    <Dias c={c} />
+    <Vivir c={c} />
+    <Facilitan c={c} d={d} />
+    <Precio c={c} d={d} etapa={etapa} claveDep={claveDep} />
+    <Estancia c={c} d={d} />
+    <Inscripcion c={c} d={d} />
+    <Cierre c={c} d={d} />
+  </div>
+
+  <script type="application/json" id="pa-datos" set:html={json(arranque)} />
 </BaseLayout>
+
+<script>
+  import '../scripts/pulso-azul/index';
+</script>

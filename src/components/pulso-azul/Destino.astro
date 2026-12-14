@@ -1,0 +1,25 @@
+---
+import Foto from './Foto.astro';
+import type { ContenidoPulsoAzul } from '../../contenido/es/pulso-azul';
+
+interface Props { c: ContenidoPulsoAzul }
+const { c } = Astro.props;
+const x = c.destino;
+---
+<section class="pa-seccion" id="destino" data-depth="aqua" data-nombre={x.nombre} aria-labelledby="pa-t-destino">
+  <div class="pa-contenedor">
+    <h2 id="pa-t-destino" class="pa-h2 pa-emerge">{x.titulo}</h2>
+    <p class="pa-lead" style="max-width: 40rem;">{x.texto}</p>
+    <div class="pa-siloe">
+      <h3 class="pa-h3">{x.siloeTitulo}</h3>
+      <p>{x.siloe}</p>
+    </div>
+    <div class="pa-destino__fotos">
+      {x.fotos.map((f) => (
+        <figure class="pa-aparece">
+          <Foto class="pa-foto" src={f.src} alt={f.alt} width={f.w} height={f.h} />
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

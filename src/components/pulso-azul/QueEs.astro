@@ -1,0 +1,39 @@
+---
+import Foto from './Foto.astro';
+import Icono from './Icono.astro';
+import type { ContenidoPulsoAzul } from '../../contenido/es/pulso-azul';
+
+interface Props { c: ContenidoPulsoAzul }
+const { c } = Astro.props;
+const q = c.queEs;
+const p = q.pulso;
+---
+<section class="pa-seccion" id="que-es" data-depth="aqua" data-nombre={q.nombre} aria-labelledby="pa-t-queEs">
+  <div class="pa-contenedor pa-queEs__grid">
+    <div>
+      <h2 id="pa-t-queEs" class="pa-h2 pa-emerge">{q.titulo}</h2>
+      <p class="pa-lead">{q.texto}</p>
+      <ul class="pa-puntos">
+        {q.puntos.map((punto) => <li><Icono nombre={punto} />{punto}</li>)}
+      </ul>
+
+      <!-- Escucha tu pulso (brief 4b, punto 7) -->
+      <div class="pa-pulso" data-pa-pulso data-soltar={p.soltar} data-auto={p.auto}>
+        <p class="pa-etiqueta" style="color: var(--aqua); margin-bottom: .75rem;">{p.etiqueta}</p>
+        <button type="button" class="pa-pulso__boton" aria-pressed="false" aria-describedby="pa-pulso-aviso">{p.boton}</button>
+        <canvas class="pa-pulso__lienzo" width="600" height="144" aria-hidden="true"></canvas>
+        <div class="pa-pulso__estado">
+          <span class="pa-pulso__contador" data-pa-contador>0 s</span>
+          <span class="pa-pulso__bpm" data-pa-bpm aria-hidden="true"></span>
+        </div>
+        <p class="pa-pulso__mensaje" data-pa-mensaje aria-live="polite"></p>
+        <p class="pa-pulso__aviso pa-nota" id="pa-pulso-aviso">{p.aviso}</p>
+      </div>
+
+      <p class="pa-nota">{q.nota}</p>
+    </div>
+    <figure class="pa-queEs__foto pa-aparece" style="margin: 0;">
+      <Foto class="pa-foto" src={q.foto.src} alt={q.foto.alt} width={q.foto.w} height={q.foto.h} />
+    </figure>
+  </div>
+</section>

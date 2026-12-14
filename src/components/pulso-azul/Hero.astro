@@ -1,0 +1,50 @@
+---
+import IconoWhatsapp from '../IconoWhatsapp.astro';
+import { cop, enlaceWa, fecha, type DatosPulsoAzul, type Etapa } from '../../lib/pulso-azul';
+import type { ContenidoPulsoAzul } from '../../contenido/es/pulso-azul';
+
+interface Props { c: ContenidoPulsoAzul; d: DatosPulsoAzul; etapa: Etapa }
+const { c, d, etapa } = Astro.props;
+const h = c.hero;
+const V = '/pulso-azul/video/';
+// Aviso de etapa (respaldo sin JS; el navegador lo actualiza con el GET en vivo)
+const aviso = etapa.id === 'lanzamiento'
+  ? `Precio de lanzamiento ${cop(etapa.precio)} · ${etapa.texto.toLowerCase()}`
+  : etapa.hasta ? `${etapa.nombre} ${cop(etapa.precio)} hasta el ${fecha(etapa.hasta)}` : `Precio ${cop(etapa.precio)}`;
+---
+<section class="pa-hero" data-nombre="Superficie" aria-labelledby="pa-titulo">
+  <!-- Móvil: video a pantalla completa. La imagen es el respaldo y el LCP; el video lo agrega el JS. -->
+  <div class="pa-hero__media" data-pa-video-hueco>
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="/pulso-azul/fotos/hero-movil.webp" />
+      <img src={V + 'hero-loop-movil-poster.webp'} alt={h.fotoAlt} width="720" height="1280" fetchpriority="high" decoding="async" />
+    </picture>
+  </div>
+
+  <div class="pa-contenedor pa-hero__grid">
+    <div class="pa-hero__contenido">
+      <div class="pa-hero__logo" data-pa-logo aria-hidden="true">
+        <img src="/pulso-azul/marca/PulsoAzul_logo_color.svg" alt="" width="2189" height="1276" fetchpriority="high" />
+      </div>
+      <p class="pa-etiqueta">{h.etiqueta}</p>
+      <h1 id="pa-titulo" class="pa-display"><span class="sr-only">{h.titulo} </span>{h.frase}</h1>
+      <p class="pa-hero__texto pa-lead">{h.texto}</p>
+      <p class="pa-hero__aviso" data-pa-aviso aria-live="polite">{aviso}</p>
+      <div class="pa-hero__botones">
+        <a class="pa-boton pa-boton--coral" href="#inscripcion" data-pa-coral>{h.cupo}</a>
+        <a class="pa-boton pa-boton--borde" href={enlaceWa(d.whatsapp.numero, d.whatsapp.mensajeInfo)} target="_blank" rel="noopener">
+          <IconoWhatsapp />{h.escribir}<span class="sr-only"> (WhatsApp, se abre en una pestaña nueva)</span>
+        </a>
+      </div>
+      <p class="pa-hero__facilitan">{h.facilitan}</p>
+    </div>
+
+    <!-- Escritorio: el video vertical en un marco -->
+    <div class="pa-hero__marco" data-pa-video-hueco>
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="/pulso-azul/fotos/hero-movil.webp" />
+        <img src={V + 'hero-loop-movil-poster.webp'} alt="" width="720" height="1280" loading="lazy" decoding="async" />
+      </picture>
+    </div>
+  </div>
+</section>

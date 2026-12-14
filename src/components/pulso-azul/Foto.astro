@@ -1,0 +1,9 @@
+---
+// Foto que se descarga solo cuando se acerca al scroll (no compite con la imagen del hero).
+// Sin JS se ve igual gracias al <noscript> (ver el estilo en pulso-azul.astro).
+interface Props { src: string; alt: string; width: number | string; height: number | string; class?: string }
+const { src, alt, width, height, class: clase } = Astro.props;
+const VACIO = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+---
+<img class={clase} src={VACIO} data-src={src} alt={alt} width={width} height={height} decoding="async" />
+<noscript><img class={clase} src={src} alt={alt} width={width} height={height} /></noscript>

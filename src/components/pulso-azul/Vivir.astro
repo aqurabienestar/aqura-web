@@ -1,0 +1,36 @@
+---
+import Foto from './Foto.astro';
+import Icono from './Icono.astro';
+import type { ContenidoPulsoAzul } from '../../contenido/es/pulso-azul';
+
+interface Props { c: ContenidoPulsoAzul }
+const { c } = Astro.props;
+const v = c.vivir;
+const inc = c.incluye;
+---
+<section class="pa-seccion" id="vivir" data-depth="hondo" data-nombre={v.nombre} aria-labelledby="pa-t-vivir">
+  <div class="pa-contenedor">
+    <h2 id="pa-t-vivir" class="pa-h2 pa-emerge">{v.titulo}</h2>
+    <ul class="pa-vivir__lista">
+      {v.items.map((i) => <li><Icono nombre={i.icono} />{i.texto}</li>)}
+    </ul>
+
+    <figure class="pa-banda pa-aparece" style="margin-inline: 0;">
+      <Foto class="pa-foto" src={v.banda.src} alt={v.banda.alt} width={v.banda.w} height={v.banda.h} />
+    </figure>
+
+    <div class="pa-incluye">
+      <div class="pa-superficie">
+        <h3 class="pa-h3">{inc.tituloIncluye}</h3>
+        <ul>{inc.incluye.map((x) => <li>{x}</li>)}</ul>
+      </div>
+      <div class="pa-superficie pa-superficie--espuma">
+        <h3 class="pa-h3">{inc.tituloNo}</h3>
+        <ul>{inc.noIncluye.map((x) => <li>{x}</li>)}</ul>
+      </div>
+      <figure class="pa-incluye__foto pa-aparece" style="margin: 0;">
+        <Foto class="pa-foto" src={inc.foto.src} alt={inc.foto.alt} width={inc.foto.w} height={inc.foto.h} />
+      </figure>
+    </div>
+  </div>
+</section>

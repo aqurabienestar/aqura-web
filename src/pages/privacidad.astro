@@ -1,0 +1,24 @@
+---
+// Política de privacidad de AQURA. Texto: src/contenido/es/privacidad.md (privacidad.md del paquete de Pulso Azul).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Content } from '../contenido/es/privacidad.md';
+---
+<BaseLayout
+  titulo="Política de privacidad"
+  descripcion="Cómo AQURA recibe, usa y cuida tus datos personales, según la Ley 1581 de 2012 de Colombia."
+  sinAlterno
+>
+  <article class="privacidad">
+    <div class="contenedor privacidad__texto">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .privacidad { padding-block: var(--espacio-8) var(--espacio-9); }
+  .privacidad__texto { max-width: calc(var(--ancho-lectura) + 2 * var(--margen-lateral)); }
+  .privacidad__texto :global(h1) { margin-bottom: var(--espacio-6); font-size: var(--titulo-2); }
+  .privacidad__texto :global(p) { margin-bottom: var(--espacio-5); }
+  .privacidad__texto :global(strong) { font-family: var(--font-titulos); font-weight: 600; font-size: .95em; }
+</style>

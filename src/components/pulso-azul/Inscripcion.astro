@@ -1,0 +1,226 @@
+---
+// Inscripción (brief 5.12 y 6). Los name="" son exactamente los que espera pulso-azul-inscripciones.gs.
+import IconoWhatsapp from '../IconoWhatsapp.astro';
+import { enlaceWa, type DatosPulsoAzul } from '../../lib/pulso-azul';
+import type { ContenidoPulsoAzul } from '../../contenido/es/pulso-azul';
+
+interface Props { c: ContenidoPulsoAzul; d: DatosPulsoAzul }
+const { c, d } = Astro.props;
+const x = c.inscripcion;
+const k = x.campos;
+const hoy = new Date().toISOString().slice(0, 10);
+---
+<section class="pa-seccion" id="inscripcion" data-depth="profundo" data-nombre={x.nombre} aria-labelledby="pa-t-inscripcion">
+  <div class="pa-contenedor">
+    <div class="pa-superficie pa-inscripcion__tarjeta" data-pa-inscripcion>
+      <h2 id="pa-t-inscripcion" class="pa-h2">{x.titulo}</h2>
+      <p>{x.intro}</p>
+
+      <form class="pa-form" data-pa-form novalidate>
+        <!-- Honeypot: invisible para personas -->
+        <div class="pa-honey" aria-hidden="true">
+          <label for="pa-website">No llenar</label>
+          <input id="pa-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <fieldset>
+          <legend>{x.grupos[0]}</legend>
+          <div class="pa-campo">
+            <label for="pa-nombre">{k.nombre}</label>
+            <input id="pa-nombre" name="nombre" type="text" autocomplete="name" required aria-describedby="pa-e-nombre" />
+            <p class="pa-error" id="pa-e-nombre"></p>
+          </div>
+          <div class="pa-form__fila">
+            <div class="pa-campo">
+              <label for="pa-tipoDocumento">{k.tipoDocumento}</label>
+              <select id="pa-tipoDocumento" name="tipoDocumento" required aria-describedby="pa-e-tipoDocumento">
+                {k.tiposDocumento.map((t) => <option value={t}>{t}</option>)}
+              </select>
+              <p class="pa-error" id="pa-e-tipoDocumento"></p>
+            </div>
+            <div class="pa-campo">
+              <label for="pa-documento">{k.documento}</label>
+              <input id="pa-documento" name="documento" type="text" autocomplete="off" required aria-describedby="pa-e-documento" />
+              <p class="pa-error" id="pa-e-documento"></p>
+            </div>
+          </div>
+          <div class="pa-campo">
+            <label for="pa-fechaNacimiento">{k.fechaNacimiento}</label>
+            <input id="pa-fechaNacimiento" name="fechaNacimiento" type="date" autocomplete="bday" min="1930-01-01" max={hoy} required aria-describedby="pa-e-fechaNacimiento" />
+            <p class="pa-error" id="pa-e-fechaNacimiento"></p>
+          </div>
+          <div class="pa-campo" data-pa-si="menor" hidden>
+            <p class="pa-nota" style="margin: 0;">{k.acudienteAviso}</p>
+          </div>
+          <div class="pa-form__fila" data-pa-si="menor" hidden>
+            <div class="pa-campo">
+              <label for="pa-acudienteNombre">{k.acudienteNombre}</label>
+              <input id="pa-acudienteNombre" name="acudienteNombre" type="text" disabled required aria-describedby="pa-e-acudienteNombre" />
+              <p class="pa-error" id="pa-e-acudienteNombre"></p>
+            </div>
+            <div class="pa-campo">
+              <label for="pa-acudienteTelefono">{k.acudienteTelefono}</label>
+              <input id="pa-acudienteTelefono" name="acudienteTelefono" type="tel" disabled required aria-describedby="pa-e-acudienteTelefono" />
+              <p class="pa-error" id="pa-e-acudienteTelefono"></p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>{x.grupos[1]}</legend>
+          <div class="pa-form__fila">
+            <div class="pa-campo">
+              <label for="pa-pais">{k.pais}</label>
+              <input id="pa-pais" name="pais" type="text" autocomplete="country-name" value="Colombia" required aria-describedby="pa-e-pais" />
+              <p class="pa-error" id="pa-e-pais"></p>
+            </div>
+            <div class="pa-campo">
+              <label for="pa-ciudad">{k.ciudad}</label>
+              <input id="pa-ciudad" name="ciudad" type="text" autocomplete="address-level2" required aria-describedby="pa-e-ciudad" />
+              <p class="pa-error" id="pa-e-ciudad"></p>
+            </div>
+          </div>
+          <div class="pa-form__fila">
+            <div class="pa-campo">
+              <label for="pa-whatsapp">{k.whatsapp}</label>
+              <input id="pa-whatsapp" name="whatsapp" type="tel" autocomplete="tel" placeholder="+57 300 000 0000" required aria-describedby="pa-e-whatsapp" />
+              <p class="pa-error" id="pa-e-whatsapp"></p>
+            </div>
+            <div class="pa-campo">
+              <label for="pa-correo">{k.correo}</label>
+              <input id="pa-correo" name="correo" type="email" autocomplete="email" required aria-describedby="pa-e-correo" />
+              <p class="pa-error" id="pa-e-correo"></p>
+            </div>
+          </div>
+          <div class="pa-campo">
+            <label for="pa-instagram">{k.instagram}</label>
+            <input id="pa-instagram" name="instagram" type="text" autocomplete="off" placeholder="@" />
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>{x.grupos[2]}</legend>
+          <div class="pa-campo" role="radiogroup" aria-labelledby="pa-l-experiencia" aria-describedby="pa-e-experiencia">
+            <span class="pa-grupo-titulo" id="pa-l-experiencia">{k.experiencia}</span>
+            <div class="pa-opciones">
+              {k.experiencias.map((v) => <label class="pa-opcion"><input type="radio" name="experiencia" value={v} required />{v}</label>)}
+            </div>
+            <p class="pa-error" id="pa-e-experiencia"></p>
+          </div>
+          <div class="pa-campo" data-pa-si="certificado" hidden>
+            <label for="pa-certificacion">{k.certificacion}</label>
+            <input id="pa-certificacion" name="certificacion" type="text" disabled required aria-describedby="pa-e-certificacion" />
+            <p class="pa-error" id="pa-e-certificacion"></p>
+          </div>
+          <div class="pa-campo" role="radiogroup" aria-labelledby="pa-l-natacion" aria-describedby="pa-e-natacion">
+            <span class="pa-grupo-titulo" id="pa-l-natacion">{k.natacion}</span>
+            <div class="pa-opciones pa-opciones--fila">
+              {k.nataciones.map((v) => <label class="pa-opcion"><input type="radio" name="natacion" value={v} required />{v}</label>)}
+            </div>
+            <p class="pa-error" id="pa-e-natacion"></p>
+          </div>
+          <div class="pa-campo">
+            <label for="pa-salud">{k.salud}</label>
+            <textarea id="pa-salud" name="salud" rows="3"></textarea>
+          </div>
+          <div class="pa-form__fila">
+            <div class="pa-campo">
+              <label for="pa-emergenciaNombre">{k.emergenciaNombre}</label>
+              <input id="pa-emergenciaNombre" name="emergenciaNombre" type="text" required aria-describedby="pa-e-emergenciaNombre" />
+              <p class="pa-error" id="pa-e-emergenciaNombre"></p>
+            </div>
+            <div class="pa-campo">
+              <label for="pa-emergenciaTelefono">{k.emergenciaTelefono}</label>
+              <input id="pa-emergenciaTelefono" name="emergenciaTelefono" type="tel" required aria-describedby="pa-e-emergenciaTelefono" />
+              <p class="pa-error" id="pa-e-emergenciaTelefono"></p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>{x.grupos[3]}</legend>
+          <div class="pa-form__fila">
+            <div class="pa-campo">
+              <label for="pa-talla">{k.talla}</label>
+              <select id="pa-talla" name="talla" required aria-describedby="pa-e-talla">
+                <option value="">{k.elige}</option>
+                {k.tallas.map((t) => <option value={t}>{t}</option>)}
+              </select>
+              <p class="pa-error" id="pa-e-talla"></p>
+            </div>
+            <div class="pa-campo">
+              <label for="pa-alimentacion">{k.alimentacion}</label>
+              <select id="pa-alimentacion" name="alimentacion" required aria-describedby="pa-e-alimentacion">
+                {k.alimentaciones.map((t) => <option value={t}>{t}</option>)}
+              </select>
+              <p class="pa-error" id="pa-e-alimentacion"></p>
+            </div>
+          </div>
+          <div class="pa-campo" role="radiogroup" aria-labelledby="pa-l-hospedaje" aria-describedby="pa-e-hospedaje">
+            <span class="pa-grupo-titulo" id="pa-l-hospedaje">{k.hospedaje}</span>
+            <div class="pa-opciones">
+              {k.hospedajes.map((v, i) => <label class="pa-opcion"><input type="radio" name="hospedaje" value={v} checked={i === 0} required />{v}</label>)}
+            </div>
+            <p class="pa-error" id="pa-e-hospedaje"></p>
+          </div>
+          <div class="pa-campo" data-pa-si="pareja" hidden>
+            <label for="pa-pareja">{k.pareja}</label>
+            <input id="pa-pareja" name="pareja" type="text" disabled required aria-describedby="pa-e-pareja" />
+            <p class="pa-error" id="pa-e-pareja"></p>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>{x.grupos[4]}</legend>
+          <div class="pa-campo" role="radiogroup" aria-labelledby="pa-l-medioPago" aria-describedby="pa-e-medioPago">
+            <span class="pa-grupo-titulo" id="pa-l-medioPago">{k.medioPago}</span>
+            <div class="pa-opciones pa-opciones--fila">
+              {k.mediosPago.map((v) => <label class="pa-opcion"><input type="radio" name="medioPago" value={v} required />{v}</label>)}
+            </div>
+            <p class="pa-error" id="pa-e-medioPago"></p>
+          </div>
+          <div class="pa-campo">
+            <label class="pa-opcion"><input type="checkbox" name="exalumno" value="si" />{k.exalumno}</label>
+          </div>
+          <div class="pa-campo">
+            <label for="pa-comoSeEntero">{k.comoSeEntero}</label>
+            <select id="pa-comoSeEntero" name="comoSeEntero">
+              <option value="">{k.elige}</option>
+              {k.comoSeEnteroOpciones.map((t) => <option value={t}>{t}</option>)}
+            </select>
+          </div>
+          <div class="pa-campo">
+            <label class="pa-opcion">
+              <input type="checkbox" name="aceptaPolitica" value="si" required aria-describedby="pa-e-aceptaPolitica" />
+              <span>{k.aceptaPolitica[0]}<a href="#cancelacion">{k.aceptaPolitica[1]}</a>{k.aceptaPolitica[2]}</span>
+            </label>
+            <p class="pa-error" id="pa-e-aceptaPolitica"></p>
+          </div>
+          <div class="pa-campo">
+            <label class="pa-opcion">
+              <input type="checkbox" name="autorizaDatos" value="si" required aria-describedby="pa-e-autorizaDatos" />
+              <span>{k.autorizaDatos[0]}<a href="/privacidad" target="_blank" rel="noopener">{k.autorizaDatos[1]}</a>{k.autorizaDatos[2]}</span>
+            </label>
+            <p class="pa-error" id="pa-e-autorizaDatos"></p>
+          </div>
+        </fieldset>
+
+        <div class="pa-form__envio">
+          <p class="pa-form__estado" data-pa-estado role="alert"></p>
+          <button type="submit" class="pa-boton pa-boton--coral" data-pa-enviar data-pa-coral>{x.enviar}</button>
+          <p class="pa-nota" style="margin: 0;">{x.privacidad} <a href="/privacidad" target="_blank" rel="noopener">Política de privacidad</a>.</p>
+        </div>
+      </form>
+
+      <!-- Respuesta: la llena el JS con los montos del script -->
+      <div class="pa-confirmacion" data-pa-confirmacion hidden tabindex="-1"></div>
+
+      <!-- Cupos completos -->
+      <div data-pa-completo hidden>
+        <h3 class="pa-h3">{x.completo.titulo}</h3>
+        <p>{x.completo.texto}</p>
+        <a class="pa-boton pa-boton--oscuro" href={enlaceWa(d.whatsapp.numero, d.whatsapp.mensajeInfo)} target="_blank" rel="noopener"><IconoWhatsapp />{x.completo.boton}</a>
+      </div>
+    </div>
+  </div>
+</section>

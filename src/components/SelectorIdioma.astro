@@ -22,7 +22,7 @@ const opciones: { codigo: Idioma; etiqueta: string; nombre: string }[] = [
         href={rutaEn(op.codigo, sinAlterno && op.codigo !== idioma ? '/' : base)}
         hreflang={op.codigo}
         lang={op.codigo}
-        aria-label={op.nombre}
+        aria-label={`${op.etiqueta} · ${op.nombre}`}
         aria-current={op.codigo === idioma ? 'true' : undefined}
       >{op.etiqueta}</a>
     </>

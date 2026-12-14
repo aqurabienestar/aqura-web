@@ -144,6 +144,8 @@ export interface Travesia {
   fotoArchivo: string;
   /** Dirección propia (por ejemplo /pulso-azul). Sin ella va en /travesias/<slug>. */
   ruta?: string;
+  /** Foto real para la tarjeta (si no, se usa el espacio reservado de fotoArchivo). */
+  imagen?: { src: string; alt: string; w: number; h: number };
   /** Solo para travesías por venir: reemplaza "Qué se hizo". */
   proxima?: {
     descripcion: string;
@@ -158,6 +160,7 @@ export interface PaginaTravesias {
   proxima: ProximaTravesiaDatos;
   /** Travesías por venir, cada una con su propia página. */
   proximas: Travesia[];
+  tituloProximas: string;
   archivo: { titulo: string; items: Travesia[] };
   etiquetas: {
     tipo: string;

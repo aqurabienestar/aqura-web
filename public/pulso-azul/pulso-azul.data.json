@@ -1,0 +1,107 @@
+{
+  "evento": {
+    "nombre": "Pulso Azul · Freediving Camp 2027",
+    "lugar": "Siloe Cove, San Andrés Isla, Colombia",
+    "inicio": "2027-05-21",
+    "fin": "2027-05-28",
+    "dias": 8,
+    "noches": 7,
+    "cuposTotales": 12,
+    "minimoParaConfirmar": 6,
+    "fechaMinimo": "2027-03-21",
+    "facilitan": "Daniela Zuluaga y Sergio Mejía",
+    "edad": "Mayores de 18, o de 14 a 17 con autorización firmada de madre, padre o acudiente"
+  },
+  "etapas": [
+    {
+      "id": "lanzamiento",
+      "nombre": "Lanzamiento",
+      "precio": 2990000,
+      "hasta": "2027-01-31",
+      "cupos": 4,
+      "texto": "Hasta el 31 de enero o hasta agotar 4 cupos"
+    },
+    {
+      "id": "preventa",
+      "nombre": "Preventa",
+      "precio": 3290000,
+      "desde": "2027-02-01",
+      "hasta": "2027-03-31",
+      "texto": "1 de febrero – 31 de marzo"
+    },
+    {
+      "id": "regular",
+      "nombre": "Regular",
+      "precio": 3490000,
+      "desde": "2027-04-01",
+      "texto": "Desde el 1 de abril"
+    }
+  ],
+  "precioExalumno2026": 2990000,
+  "fechaLimitePagoTotal": "2027-04-21",
+  "hospedaje": {
+    "base": "Bungalow compartido y mixto en Siloe Cove",
+    "privadaDesde": 560000,
+    "confirmacionPrivada": "2027-03-21"
+  },
+  "pagos": {
+    "nacional": {
+      "titulo": "Pago nacional (Colombia)",
+      "titular": "Angie Daniela Zuluaga Guerrero",
+      "documento": "C.C. 1.040.750.730",
+      "banco": "Bancolombia",
+      "tipoCuenta": "Ahorros",
+      "numeroCuenta": "86099582873"
+    },
+    "bold": {
+      "titulo": "Pago internacional, tarjeta débito o crédito, o PSE",
+      "url": "https://checkout.bold.co/payment/LNK_8CAQQS1K1N",
+      "nota": "Con Bold pagas el valor + 5 % de comisión.",
+      "comision": 0.05,
+      "etiqueta": "+5 % de comisión"
+    }
+  },
+  "whatsapp": {
+    "numero": "573122698808",
+    "mostrar": "+57 312 269 8808",
+    "mensajeInfo": "¡Hola! Quiero info de Pulso Azul 🌊",
+    "mensajeComprobante": "Hola Dani, te envío el comprobante de pago de Pulso Azul 🌊"
+  },
+  "formUrl": "https://script.google.com/macros/s/AKfycbyRlDVHAEFvVFzj8Os0weyoXKV-Kd1rdiP99eAIUDiMqso8ADOw68TsUuw0sWJQSM1b_Q/exec",
+  "pixeles": [
+    "1633613264737969",
+    "1866668087795423"
+  ],
+  "deposito": {
+    "porcentaje": 30,
+    "porcentajeDesde16Marzo": 50,
+    "valores": {
+      "lanzamiento": 897000,
+      "preventa": 987000,
+      "preventaDesde16Marzo": 1645000,
+      "regular": 1745000
+    },
+    "saldoHasta": "2027-04-21",
+    "valoresConBold": {
+      "lanzamiento": 941850,
+      "preventa": 1036350,
+      "preventaDesde16Marzo": 1727250,
+      "regular": 1832250
+    },
+    "fechaSegundaCuota": "2027-03-15"
+  },
+  "facilitan": [
+    {
+      "nombre": "Daniela Zuluaga",
+      "etiqueta": "AIDA 4 · ALTO RENDIMIENTO",
+      "foto": "fotos/collage-daniela.webp",
+      "bio": "Apneísta de alto rendimiento certificada AIDA 4, con dos récords nacionales y participación en el Mundial de Apnea en Piscina de Budapest 2026. Además de su trayectoria deportiva, forma a niños y adolescentes y acompaña procesos de terapia acuática. Es reconocida por su calidez y por ofrecer, más que una técnica, una guía atenta y cercana en el agua."
+    },
+    {
+      "nombre": "Sergio Mejía",
+      "etiqueta": "INSTRUCTOR MASTER AIDA",
+      "foto": "fotos/collage-sergio.webp",
+      "bio": "Instructor Master de apnea certificado por AIDA Internacional y campeón nacional de apnea indoor. Creador de la Apnea Integrativa, un enfoque que une técnica y atención plena para vivir la apnea no como un deporte de presión, sino como una práctica de exploración, calma y autoconocimiento."
+    }
+  ]
+}

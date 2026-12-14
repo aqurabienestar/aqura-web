@@ -15,6 +15,7 @@ const es = {
     sergio: 'Sergio',
     bitacora: 'Bitácora',
     contacto: 'Contacto',
+    privacidad: 'Privacidad',
   },
   ui: {
     saltarContenido: 'Saltar al contenido',

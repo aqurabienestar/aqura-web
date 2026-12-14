@@ -1,0 +1,33 @@
+---
+import Foto from './Foto.astro';
+import type { DatosPulsoAzul } from '../../lib/pulso-azul';
+import type { ContenidoPulsoAzul } from '../../contenido/es/pulso-azul';
+
+interface Props { c: ContenidoPulsoAzul; d: DatosPulsoAzul }
+const { c, d } = Astro.props;
+const f = c.facilitan;
+---
+<section class="pa-seccion" id="facilitan" data-depth="hondo" data-nombre={f.nombre} aria-labelledby="pa-t-facilitan">
+  <div class="pa-contenedor">
+    <p class="pa-etiqueta pa-etiqueta--color">{f.etiqueta}</p>
+    <figure class="pa-facilitan__banda pa-aparece" style="margin-inline: 0;">
+      <Foto class="pa-foto" src={f.banda.src} alt={f.banda.alt} width={f.banda.w} height={f.banda.h} />
+      <figcaption class="pa-facilitan__frase">
+        <h2 id="pa-t-facilitan" class="pa-h2 pa-emerge">{f.frase}</h2>
+      </figcaption>
+    </figure>
+
+    {d.facilitan.map((p, i) => (
+      <article class:list={['pa-persona', { 'pa-persona--derecha': i % 2 === 1 }]} aria-labelledby={`pa-persona-${i}`}>
+        <div class="pa-persona__foto" data-pa-parallax>
+          <Foto src={`/pulso-azul/${p.foto}`} alt={f.alts[p.nombre] ?? p.nombre} width={1200} height={1500} />
+        </div>
+        <div>
+          <span class="pa-etiqueta pa-etiqueta--color">{p.etiqueta}</span>
+          <h3 id={`pa-persona-${i}`} class="pa-h3">{p.nombre}</h3>
+          <p>{p.bio}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
