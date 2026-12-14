@@ -141,14 +141,6 @@ const hoy = new Date().toISOString().slice(0, 10);
           <legend>{x.grupos[3]}</legend>
           <div class="pa-form__fila">
             <div class="pa-campo">
-              <label for="pa-talla">{k.talla}</label>
-              <select id="pa-talla" name="talla" required aria-describedby="pa-e-talla">
-                <option value="">{k.elige}</option>
-                {k.tallas.map((t) => <option value={t}>{t}</option>)}
-              </select>
-              <p class="pa-error" id="pa-e-talla"></p>
-            </div>
-            <div class="pa-campo">
               <label for="pa-alimentacion">{k.alimentacion}</label>
               <select id="pa-alimentacion" name="alimentacion" required aria-describedby="pa-e-alimentacion">
                 {k.alimentaciones.map((t) => <option value={t}>{t}</option>)}

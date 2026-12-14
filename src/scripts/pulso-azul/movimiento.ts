@@ -39,86 +39,52 @@ export function iniciarMovimiento(): void {
     const actual = nombrados.filter((s) => s.getBoundingClientRect().top <= innerHeight / 2).pop();
     if (actual) seccionTxt.textContent = actual.dataset.nombre || '';
 
-    if (listo && !reducido) { const op = opacidades(); caus.style.opacity = String(op.c); part.style.opacity = String(op.p); }
     perfil();
     paralaje();
     despertarLienzos();
   };
 
-  /* ---------- 3. Cáusticos + 4. partículas (canvas 2D, 30 fps, en pausa si no se ven) ---------- */
-  const caus = document.querySelector<HTMLCanvasElement>('[data-pa-causticos]')!;
+  /* ---------- Partículas en toda la página (canvas 2D, 30 fps, en pausa con la pestaña oculta) ---------- */
   const part = document.querySelector<HTMLCanvasElement>('[data-pa-particulas]')!;
-  const cc = caus.getContext('2d');
   const pc = part.getContext('2d');
-  let imagen: ImageData | null = null;
-  let radio: Float32Array = new Float32Array(0);
-  let listo = false; // los lienzos arrancan cuando la página ya cargó y el navegador está libre
+  let listo = false; // las partículas arrancan cuando la página ya cargó y el navegador está libre
   let corriendo = false;
   let ultimo = 0;
-  const N = escritorio.matches ? 40 : 20;
+  const N = escritorio.matches ? 40 : 24;
   const particulas = Array.from({ length: N }, () => ({ x: Math.random(), y: Math.random(), r: .8 + Math.random() * 1.8, v: .008 + Math.random() * .02, z: .3 + Math.random() * .7 }));
 
   const dimensionar = () => {
-    const div = escritorio.matches ? 9 : 12;
-    caus.width = Math.ceil(innerWidth / div);
-    caus.height = Math.ceil(innerHeight / div);
-    imagen = cc ? cc.createImageData(caus.width, caus.height) : null;
-    radio = new Float32Array(caus.width * caus.height);
-    for (let y = 0; y < caus.height; y++) for (let x = 0; x < caus.width; x++) radio[y * caus.width + x] = Math.hypot(x - caus.width / 2, y + 30) * .17;
-    if (imagen) for (let i = 0; i < imagen.data.length; i += 4) imagen.data[i] = imagen.data[i + 1] = imagen.data[i + 2] = 255;
     const dpr = Math.min(1.5, devicePixelRatio || 1);
     part.width = Math.round(innerWidth * dpr);
     part.height = Math.round(innerHeight * dpr);
   };
 
-  const opacidades = () => ({ c: limitar(1 - progreso / .26) * .9, p: limitar((progreso - .38) / .15) });
-
+  // Partículas que suben lento en toda la página, con un paralaje leve al hacer scroll (máximo 30 fps)
   const cuadro = (ahora: number) => {
     if (!corriendo) return;
     requestAnimationFrame(cuadro);
-    if (ahora - ultimo < 33) return; // máximo 30 fps
+    if (ahora - ultimo < 33) return;
     ultimo = ahora;
-    const op = opacidades();
-    caus.style.opacity = String(op.c);
-    part.style.opacity = String(op.p);
+    if (!pc) return;
     const t = ahora / 1000;
-    if (op.c > 0.01 && cc && imagen) {
-      const { width: w, height: h, data } = imagen;
-      const sx = new Float32Array(w), sy = new Float32Array(h), sd = new Float32Array(w + h);
-      for (let x = 0; x < w; x++) sx[x] = Math.sin(x * .19 + t * .9);
-      for (let y = 0; y < h; y++) sy[y] = Math.sin(y * .23 - t * .7);
-      for (let k = 0; k < w + h; k++) sd[k] = Math.sin(k * .13 + t * 1.1);
-      const tr = t * .8;
-      for (let y = 0, j = 0; y < h; y++) {
-        for (let x = 0; x < w; x++, j++) {
-          const v = sx[x] + sy[y] + sd[x + y] + Math.sin(radio[j] - tr);
-          let b = 1 - Math.abs(Math.sin(v * 1.15));
-          b = b * b * b; b = b * b * (1 - Math.abs(v) * .05);
-          data[j * 4 + 3] = b * 80;
-        }
-      }
-      cc.putImageData(imagen, 0, 0);
+    const { width: w, height: h } = part;
+    pc.clearRect(0, 0, w, h);
+    pc.fillStyle = 'rgba(255,255,255,.42)';
+    const s = scrollY;
+    for (const q of particulas) {
+      q.y -= q.v / 30;
+      if (q.y < -.05) { q.y = 1.05; q.x = Math.random(); }
+      const yy = (((q.y * h - s * q.z * .15) % h) + h) % h;
+      pc.beginPath();
+      pc.arc(q.x * w + Math.sin(t * .5 + q.y * 9) * 6, yy, q.r * (w / innerWidth), 0, Math.PI * 2);
+      pc.fill();
     }
-    if (op.p > 0.01 && pc) {
-      const { width: w, height: h } = part;
-      pc.clearRect(0, 0, w, h);
-      pc.fillStyle = 'rgba(169,199,211,.35)';
-      const s = scrollY;
-      for (const q of particulas) {
-        q.y -= q.v / 30;
-        if (q.y < -.05) { q.y = 1.05; q.x = Math.random(); }
-        const yy = (((q.y * h - s * q.z * .15) % h) + h) % h;
-        pc.beginPath();
-        pc.arc(q.x * w + Math.sin(t * .5 + q.y * 9) * 6, yy, q.r * (w / innerWidth), 0, Math.PI * 2);
-        pc.fill();
-      }
-    }
-    if (op.c <= 0.01 && op.p <= 0.01) corriendo = false;
   };
   function despertarLienzos() {
     if (!listo || reducido || ahorro || document.hidden || corriendo) return;
-    const op = opacidades();
-    if (op.c > .01 || op.p > .01) { corriendo = true; requestAnimationFrame(cuadro); }
+    part.style.opacity = '1';
+    corriendo = true;
+    requestAnimationFrame(cuadro);
   }
   document.addEventListener('visibilitychange', () => { if (document.hidden) corriendo = false; else despertarLienzos(); });
 

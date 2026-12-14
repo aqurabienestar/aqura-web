@@ -102,7 +102,8 @@ Menú: `Apnea ▾ (Cursos AIDA · Sesiones) | Janzu | Travesías | Equipos | Ser
 - [x] Fotos: registro central en `src/contenido/fotos.ts` (32 fotos). `/fotos` (interna, noindex) las lista por página. `FotoPendiente` falla en el build si pide una foto que no está registrada.
 - [x] Pulso Azul · Freediving Camp 2027 · 2026-12-14: `/pulso-azul`, construida desde `BRIEF_pulso-azul.md` v2 (marca propia: Poppins y colores de Pulso Azul).
   - Datos editables (precios, fechas, pagos, links, bios, `formUrl`, píxeles): `public/pulso-azul/pulso-azul.data.json`. Textos: `src/contenido/es/pulso-azul.ts`. Cálculos compartidos: `src/lib/pulso-azul.ts`.
-  - Secciones en `src/components/pulso-azul/`; estilos en `src/styles/pulso-azul.css`; JS propio (~18 KB, sin librerías) en `src/scripts/pulso-azul/`.
+  - Secciones en `src/components/pulso-azul/`; estilos en `src/styles/pulso-azul.css`; JS propio (~16 KB, sin librerías) en `src/scripts/pulso-azul/`.
+  - Decisiones de Sergio (2026-12-15): fondo con partículas en toda la página, sin ondas de luz (cáusticos); sin la sección "Escucha tu pulso"; sin foto de Daniela y Sergio juntos; sin talla en el formulario (no se regalan camisetas; no mencionar el kit en otro lado). La columna "Talla de camiseta" de la hoja queda vacía.
   - Formulario → Google Apps Script (`formUrl`): POST con URLSearchParams y GET al cargar para etapa y cupos. Los `name` deben coincidir con el script.
   - Píxeles de Meta 1633613264737969 y 1866668087795423 (eventos PageView, Contact, Lead, InitiateCheckout). El script de Meta se descarga cuando la página ya cargó; los eventos quedan en cola.
   - WhatsApp de esta página: Daniela (`573122698808`). Header y footer siguen con el de AQURA.

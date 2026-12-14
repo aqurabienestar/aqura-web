@@ -4,7 +4,6 @@ import { arranque } from './comun';
 import { cargar } from './vivo';
 import { iniciarCopiar, iniciarFormulario } from './formulario';
 import { iniciarMovimiento } from './movimiento';
-import { iniciarPulso } from './pulso';
 
 // Fotos bajo el pliegue: se descargan al acercarse (no le quitan ancho de banda al hero)
 const fotos = document.querySelectorAll<HTMLImageElement>('img[data-src]');
@@ -27,7 +26,7 @@ const diferir = (fn: () => void) => {
   const ir = () => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 2500 }) : setTimeout(fn, 300));
   if (document.readyState === 'complete') ir(); else addEventListener('load', ir, { once: true });
 };
-diferir(() => { iniciarPulso(); iniciarMovimiento(); });
+diferir(() => iniciarMovimiento());
 
 // Saltos internos (#inscripcion, #cancelacion…): las secciones se dibujan al acercarse (content-visibility),
 // así que antes de saltar se dibuja todo y luego se baja con la posición exacta.

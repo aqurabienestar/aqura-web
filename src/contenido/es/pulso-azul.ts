@@ -32,13 +32,6 @@ const pulsoAzul = {
     puntos: ['Aprender', 'Compartir', 'Descubrirte'],
     nota: 'Es para principiantes y para quienes ya practican. No es un curso de certificación.',
     foto: { src: F + 'que-es.webp', alt: 'Dos personas saludan desde el mar al atardecer', w: 1120, h: 1400 },
-    pulso: {
-      boton: 'Mantén presionado y contén la respiración',
-      soltar: 'Eso que sentiste es el reflejo de inmersión. Imagínalo en el Caribe.',
-      auto: 'Respira. Con eso basta por ahora.',
-      aviso: 'Hazlo con calma y sin forzar. Es una simulación.',
-      etiqueta: 'Escucha tu pulso',
-    },
   },
 
   destino: {
@@ -125,7 +118,6 @@ const pulsoAzul = {
     nombre: 'Facilitan',
     etiqueta: 'Facilitan',
     frase: 'Dos formas de vivir el agua, un mismo pulso.',
-    banda: { src: F + 'facilitan-juntos.webp', alt: 'Daniela y Sergio sonríen en el mar al atardecer', w: 1800, h: 1013 },
     alts: {
       'Daniela Zuluaga': 'Daniela Zuluaga descansando en la boya',
       'Sergio Mejía': 'Sergio Mejía en la línea de profundidad',
@@ -267,8 +259,6 @@ const pulsoAzul = {
       salud: '¿Alguna condición de salud, lesión o medicamento que debamos saber?',
       emergenciaNombre: 'Contacto de emergencia: nombre',
       emergenciaTelefono: 'Contacto de emergencia: teléfono',
-      talla: 'Talla de camiseta para tu kit',
-      tallas: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
       alimentacion: 'Alimentación',
       alimentaciones: ['Sin restricciones', 'Vegetariana', 'Vegana', 'Otra (detalla en salud)'],
       hospedaje: 'Hospedaje',

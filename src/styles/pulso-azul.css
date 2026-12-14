@@ -128,14 +128,12 @@ html:not(.pa-listo) .pa-seccion, html:not(.pa-listo) .pa-cierre { content-visibi
 .pa-js .pa-aparece.pa-visible { opacity: 1; transform: none; }
 
 /* ---------- Capas fijas del movimiento ---------- */
-/* Luz y partículas: una capa fija sobre las secciones, sin capturar clics */
+/* Partículas: una capa fija sobre las secciones, sin capturar clics */
 .pa-fondo { position: fixed; inset: 0; z-index: 2; pointer-events: none; }
 .pa-fondo canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.pa-causticos { opacity: 0; mix-blend-mode: soft-light; }
-.pa-particulas { opacity: 0; }
+.pa-particulas { opacity: 0; transition: opacity 1.5s ease; }
 .pa:not(.pa-js) .pa-fondo { display: none; }
 
-.pa-tinte { position: fixed; inset: 0; z-index: 30; background: var(--profundo); opacity: 0; pointer-events: none; transition: opacity 600ms ease; }
 
 .pa-profundimetro { position: fixed; z-index: 40; pointer-events: none; font-weight: 500; color: var(--aqua); }
 .pa:not(.pa-js) .pa-profundimetro { display: none; }
@@ -211,23 +209,6 @@ html:not(.pa-listo) .pa-seccion, html:not(.pa-listo) .pa-cierre { content-visibi
 .pa-queEs__foto { aspect-ratio: 4 / 5; max-width: 26rem; }
 @media (min-width: 960px) { .pa-queEs__grid { grid-template-columns: 1.2fr .8fr; gap: 4rem; align-items: start; } }
 
-/* ---- Escucha tu pulso ---- */
-.pa-pulso { position: relative; z-index: 31; margin: 2rem 0 1.5rem; padding: 1.5rem; border-radius: var(--pa-radio); background: var(--profundo); color: var(--espuma); max-width: 34rem; }
-.pa-pulso__boton {
-  width: 100%; min-height: 4.5rem; border: 2px solid var(--aqua); border-radius: 999px;
-  background: transparent; color: var(--espuma); font: 700 1.0625rem/1.3 var(--pa-fuente);
-  cursor: pointer; padding: .9rem 1.25rem; touch-action: none;
-  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
-  transition: background-color 400ms ease, transform 400ms ease;
-}
-.pa-pulso__boton[aria-pressed='true'] { background: rgb(120 214 232 / .18); transform: scale(.98); }
-.pa-pulso__lienzo { display: block; width: 100%; height: 72px; margin: 1rem 0 .5rem; }
-.pa-pulso__estado { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
-.pa-pulso__contador { font-size: 2rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--aqua); }
-.pa-pulso__bpm { font-size: .875rem; opacity: .85; }
-.pa-pulso__mensaje { min-height: 1.5em; margin: .75rem 0 .25rem; font-weight: 500; }
-.pa-pulso__aviso { margin: 0; opacity: .85; }
-
 /* ---- Destino ---- */
 .pa-destino__fotos { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-top: 2rem; }
 .pa-destino__fotos figure { margin: 0; aspect-ratio: 4 / 5; }
@@ -301,9 +282,7 @@ html:not(.pa-listo) .pa-seccion, html:not(.pa-listo) .pa-cierre { content-visibi
 }
 
 /* ---- Facilitan ---- */
-.pa-facilitan__banda { position: relative; margin: 1rem 0 3rem; }
-.pa-facilitan__banda img { aspect-ratio: 16 / 9; max-height: 420px; }
-.pa-facilitan__frase { margin-top: 1rem; }
+.pa-facilitan__frase { margin: .5rem 0 3rem; max-width: 40rem; }
 .pa-persona { display: grid; gap: 1.5rem; align-items: center; margin-bottom: 3rem; }
 .pa-persona__foto { width: 100%; max-width: 26rem; aspect-ratio: 4 / 5; will-change: transform; }
 .pa-persona__foto img { width: 100%; height: 100%; object-fit: contain; }
@@ -436,7 +415,7 @@ html:not(.pa-listo) .pa-seccion, html:not(.pa-listo) .pa-cierre { content-visibi
   .pa-js .pa-emerge.pa-visible { opacity: 1; }
   .pa-js .pa-aparece { transform: none; }
   .pa-boya.pa-boya--visible { animation: none; }
-  .pa-causticos, .pa-particulas { display: none; }
+  .pa-particulas { display: none; }
   .pa-hero__logo, .pa-persona__foto { transform: none !important; }
   .pa-boton--coral:hover, .pa-dia.pa-dia--activo { transform: none; }
 }
