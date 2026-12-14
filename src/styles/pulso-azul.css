@@ -185,9 +185,10 @@ html:not(.pa-listo) .pa-seccion, html:not(.pa-listo) .pa-cierre { content-visibi
 .pa-hero__logo { width: min(68vw, 300px); aspect-ratio: 2189 / 1276; margin-bottom: 1.25rem; position: relative; will-change: transform; transition: transform 600ms ease-out; }
 .pa-hero__logo img, .pa-hero__logo video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 /* El WebM es cuadrado (1080 × 1080) y el logo ocupa x 62–974, y 294–802: se escala para calzar con el SVG */
-.pa-hero__logo video { inset: auto; left: -6.8%; top: -53%; width: 118.4%; height: auto; aspect-ratio: 1; object-fit: fill; opacity: 0; transition: opacity 500ms ease; }
+.pa-hero__logo video { inset: auto; left: -4.3%; top: -47.9%; width: 112.6%; max-width: none; height: auto; aspect-ratio: 1; object-fit: fill; opacity: 0; transition: opacity 500ms ease; }
 .pa-hero__logo.pa-animado video { opacity: 1; }
-.pa-hero__logo.pa-animado img { opacity: 0; }
+/* El logo animado no trae "Freediving Camp": del SVG queda visible solo esa línea */
+.pa-hero__logo.pa-animado img { opacity: 1; clip-path: inset(84% 0 0 27%); }
 .pa-hero h1 { margin-bottom: .75rem; }
 .pa-hero__texto { max-width: 34rem; }
 .pa-hero__aviso { display: inline-block; margin: .25rem 0 1.25rem; padding: .4rem .9rem; border-radius: 6px; background: rgb(120 214 232 / .18); border: 1px solid rgb(120 214 232 / .5); font-weight: 500; font-size: .9375rem; }

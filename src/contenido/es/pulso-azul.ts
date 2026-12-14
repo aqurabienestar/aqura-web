@@ -60,7 +60,6 @@ const pulsoAzul = {
     titulo: 'Una semana como una inmersión',
     texto:
       'Cada día tiene un nombre y una intención. Bajamos poco a poco, subimos a respirar a mitad de semana y volvemos a la luz.',
-    // [[CONFIRMAR: itinerario 2027]]
     nota: 'El itinerario puede ajustarse según el clima y el mar.',
     // profundidad: 0 (superficie) a 1 (lo más hondo), para el perfil de inmersión
     items: [
@@ -195,7 +194,7 @@ const pulsoAzul = {
     ],
     ceder: { titulo: 'Ceder tu cupo', texto: 'Puedes pasárselo a otra persona sin costo hasta 7 días antes del campamento. Solo necesitamos sus datos y su formulario de inscripción.' },
     mas: [
-      { titulo: 'Si cancelamos nosotros', texto: 'Si no llegamos al mínimo de 6 personas al 21 de marzo, o si por seguridad no podemos hacer el campamento, te devolvemos el 100 % de lo pagado.' },
+      { titulo: 'Si cancelamos nosotros', texto: 'Si por alguna razón, como la seguridad, no podemos hacer el campamento, te devolvemos el 100 % de lo pagado.' },
       { titulo: 'Fuerza mayor', texto: 'Si cierran vuelos o la isla, o hay una emergencia sanitaria o de orden público, reprogramamos el campamento o te damos el 100 % como crédito.' },
       { titulo: 'Salud', texto: 'Si una razón médica te impide venir y nos envías el certificado antes del campamento, guardamos el 100 % de lo pagado como crédito para Pulso Azul 2028.' },
       { titulo: 'El mar manda', texto: 'Si las condiciones no son seguras, cambiamos el plan del día (piscina, estática, talleres, otro sitio). Estos cambios no dan lugar a devolución: tu seguridad va primero.' },
