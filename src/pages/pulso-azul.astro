@@ -63,6 +63,7 @@ const evento = {
 ---
 <BaseLayout
   sinHeader
+  indexar
   tituloExacto={c.meta.titulo}
   descripcion={c.meta.descripcion}
   whatsappMensaje={d.whatsapp.mensajeInfo}
@@ -74,6 +75,7 @@ const evento = {
 >
   <Fragment slot="head">
     <link rel="preload" href="/pulso-azul/video/hero-loop-movil-poster.webp" as="image" type="image/webp" fetchpriority="high" />
+    <link rel="icon" type="image/svg+xml" href="/pulso-azul/marca/favicon.svg" />
     <link rel="icon" type="image/png" sizes="512x512" href="/pulso-azul/marca/favicon-512.png" />
     <!-- Meta Pixel Code: AQURA Web y PULSO AZUL Web (pulso-azul.data.json → pixeles) -->
     <script is:inline define:vars={{ pixeles: d.pixeles }}>
@@ -106,7 +108,7 @@ const evento = {
     <Hero c={c} d={d} etapa={etapa} />
     <QueEs c={c} />
     <Destino c={c} />
-    <Dias c={c} />
+    <Dias c={c} d={d} />
     <Vivir c={c} />
     <Facilitan c={c} d={d} />
     <Precio c={c} d={d} etapa={etapa} claveDep={claveDep} />

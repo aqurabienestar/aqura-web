@@ -23,6 +23,8 @@ interface Props {
   whatsappNumero?: string;
   /** Páginas internas (como /estilos) no se indexan. */
   noIndexar?: boolean;
+  /** Se indexa aunque el sitio siga en BORRADOR (páginas ya lanzadas, como /pulso-azul). */
+  indexar?: boolean;
   /** Si la página aún no existe en el otro idioma, no se anuncia el alterno. */
   sinAlterno?: boolean;
   /** Título completo, sin agregar " · AQURA" (páginas con marca propia, como /pulso-azul). */
@@ -45,6 +47,7 @@ const {
   whatsappMensaje = t.whatsapp.mensajePorDefecto,
   whatsappNumero,
   noIndexar = false,
+  indexar = false,
   sinAlterno = false,
   tituloExacto,
   imagenOg,
@@ -64,7 +67,7 @@ const canonica = new URL(Astro.url.pathname, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{tituloCompleto}</title>
     <meta name="description" content={descripcion} />
-    {(BORRADOR || noIndexar) && <meta name="robots" content="noindex, nofollow" />}
+    {((BORRADOR && !indexar) || noIndexar) && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonica} />
     {!sinAlterno && (
       <>

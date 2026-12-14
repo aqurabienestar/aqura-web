@@ -109,7 +109,9 @@ Menú: `Apnea ▾ (Cursos AIDA · Sesiones) | Janzu | Travesías | Equipos | Ser
   - Píxeles de Meta 1633613264737969 y 1866668087795423 (eventos PageView, Contact, Lead, InitiateCheckout). El script de Meta se descarga cuando la página ya cargó; los eventos quedan en cola.
   - WhatsApp de esta página: Daniela (`573122698808`). Header y footer siguen con el de AQURA.
   - Rendimiento: las secciones usan `content-visibility` hasta que alguien salta con `#` (entonces se dibuja todo); fotos bajo el pliegue con `Foto.astro` (carga al acercarse); el movimiento arranca cuando el navegador queda libre.
-  - Pendiente `[[CONFIRMAR]]`: itinerario 2027, noche de la cena de cierre, línea de Siloe Cove, frase "travesía de AQURA", tarifa del bungalow.
+  - Decisiones de Sergio (2026-12-16): itinerario como hojas de almanaque (papel arena con líneas de agua); cena de cierre el jueves 27; la primera inmersión es a pasos de la habitación; el cierre invita a ver AQURA sin "marcar territorio"; una sola opción de habitación privada en pareja con un valor único por persona (`hospedaje.privadaPorPersona` en el JSON); ícono de pestaña con olas (`public/pulso-azul/marca/favicon.svg` y PNG).
+  - Google: `/pulso-azul` se indexa aunque `BORRADOR` siga en true (prop `indexar` en `BaseLayout`). `public/sitemap.xml` lista solo las páginas lanzadas y `public/robots.txt` lo anuncia: al lanzar el resto del sitio, agregarlas ahí.
+  - Pendiente: valor promedio de la habitación privada (hoy $560.000 por persona, a confirmar con Siloe); itinerario 2027 definitivo.
 - [x] `/privacidad` (texto de `src/contenido/es/privacidad.md`), enlazada en el footer y en el formulario de Pulso Azul.
 - [ ] Versión en inglés
 - [x] Publicación en Cloudflare Pages · 2026-11-23: `aqura-web.pages.dev`, se actualiza con cada push a `main` de `aqurabienestar/aqura-web` (repositorio público).

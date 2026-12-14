@@ -41,7 +41,7 @@
   "fechaLimitePagoTotal": "2027-04-21",
   "hospedaje": {
     "base": "Bungalow compartido y mixto en Siloe Cove",
-    "privadaDesde": 560000,
+    "privadaPorPersona": 560000,
     "confirmacionPrivada": "2027-03-21"
   },
   "pagos": {

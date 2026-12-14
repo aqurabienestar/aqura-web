@@ -19,7 +19,7 @@ export interface DatosPulsoAzul {
   etapas: Etapa[];
   precioExalumno2026: number;
   fechaLimitePagoTotal: string;
-  hospedaje: { base: string; privadaDesde: number; confirmacionPrivada: string };
+  hospedaje: { base: string; privadaPorPersona: number; confirmacionPrivada: string };
   pagos: {
     nacional: { titulo: string; titular: string; documento: string; banco: string; tipoCuenta: string; numeroCuenta: string };
     bold: { titulo: string; url: string; nota: string; comision: number; etiqueta: string };

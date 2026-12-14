@@ -1,15 +1,27 @@
 ---
 import Icono from './Icono.astro';
 import type { ContenidoPulsoAzul } from '../../contenido/es/pulso-azul';
+import type { DatosPulsoAzul } from '../../lib/pulso-azul';
 
-interface Props { c: ContenidoPulsoAzul }
-const { c } = Astro.props;
+interface Props { c: ContenidoPulsoAzul; d: DatosPulsoAzul }
+const { c, d } = Astro.props;
 const x = c.dias;
 
 // Perfil de inmersión: baja hasta el día 5 y vuelve a subir (brief 4b, punto 6)
 const W = 1000, H = 240, X0 = 50, Y0 = 30, PASO = (W - 2 * X0) / (x.items.length - 1);
 const puntos = x.items.map((d, i) => ({ n: d.n, nombre: d.nombre, x: X0 + i * PASO, y: Y0 + d.profundidad * (H - Y0 - 30) }));
 const trazo = `M 0 ${Y0} L ${puntos.map((p) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' L ')} L ${W} ${Y0}`;
+
+// Hojas de almanaque: la fecha 'vie 21' se separa en día de la semana y número; el mes sale del inicio del evento.
+const mes = new Intl.DateTimeFormat('es-CO', { month: 'long', timeZone: 'UTC' }).format(new Date(`${d.evento.inicio}T12:00:00Z`));
+const hojas = x.items.map((dia) => {
+  const [semana, numero] = dia.fecha.split(' ');
+  // Franja superior: más oscura cuanto más hondo es el día (de aqua a abismo)
+  const banda = `color-mix(in srgb, var(--abismo) ${Math.round(dia.profundidad * 85)}%, var(--aqua))`;
+  return { ...dia, semana, numero, banda };
+});
+// Línea de agua bajo la fecha
+const ola = `M0 6 ${Array.from({ length: 8 }, (_, i) => `Q ${i * 30 + 7.5} ${i % 2 ? 10 : 2} ${i * 30 + 15} 6 T ${i * 30 + 30} 6`).join(' ')}`;
 ---
 <section class="pa-seccion" id="dias" data-depth="turquesa" data-nombre={x.nombre} aria-labelledby="pa-t-dias">
   <div class="pa-contenedor">
@@ -35,13 +47,19 @@ const trazo = `M 0 ${Y0} L ${puntos.map((p) => `${p.x.toFixed(1)} ${p.y.toFixed(
     </div>
 
     <ol class="pa-dias__lista">
-      {x.items.map((d) => (
-        <li class={`pa-dia pa-dia--${d.fondo}`} id={`pa-dia-${d.n}`} data-pa-dia={d.n}>
-          <span class="pa-dia__icono"><Icono nombre={d.icono} /></span>
+      {hojas.map((h) => (
+        <li class="pa-dia" id={`pa-dia-${h.n}`} data-pa-dia={h.n} style={`--banda: ${h.banda}`}>
+          <p class="pa-dia__fecha" aria-label={`${h.semana} ${h.numero} de ${mes}`}>
+            <span class="pa-dia__semana" aria-hidden="true">{h.semana}</span>
+            <span class="pa-dia__numero" aria-hidden="true">{h.numero}</span>
+            <span class="pa-dia__mes" aria-hidden="true">{mes}</span>
+            <span class="pa-dia__icono" aria-hidden="true"><Icono nombre={h.icono} /></span>
+          </p>
+          <svg class="pa-dia__ola" viewBox="0 0 240 12" preserveAspectRatio="none" aria-hidden="true"><path d={ola} fill="none" /></svg>
           <div class="pa-dia__cuerpo">
-            <span class="pa-dia__etiqueta">Día {d.n} · {d.nombre} · {d.fecha}</span>
-            <h3 class="pa-dia__intencion">{d.intencion}</h3>
-            <p class="pa-dia__practicas">{d.practicas}</p>
+            <span class="pa-dia__etiqueta">Día {h.n} · {h.nombre}</span>
+            <h3 class="pa-dia__intencion">{h.intencion}</h3>
+            <p class="pa-dia__practicas">{h.practicas}</p>
           </div>
         </li>
       ))}
