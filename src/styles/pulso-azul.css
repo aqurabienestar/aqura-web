@@ -31,6 +31,8 @@
 .pa :focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; border-radius: 4px; }
 
 /* El footer de AQURA queda sobre su propio fondo blanco */
+/* Sin barra superior: los saltos con # no dejan espacio para ella */
+:root { scroll-padding-top: 1rem; }
 .footer { position: relative; z-index: 2; background: #fff; margin-top: 0 !important; }
 html:not(.pa-listo) .footer { content-visibility: auto; contain-intrinsic-size: auto 520px; }
 
@@ -179,7 +181,7 @@ html:not(.pa-listo) .pa-seccion, html:not(.pa-listo) .pa-cierre { content-visibi
 .pa-hero__media picture, .pa-hero__marco picture { display: block; width: 100%; height: 100%; }
 .pa-hero__media video, .pa-hero__media img { width: 100%; height: 100%; object-fit: cover; }
 .pa-hero__media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(9 46 70 / .25) 0%, rgb(9 46 70 / .15) 35%, rgb(9 46 70 / .85) 72%, var(--profundo) 100%); }
-.pa-hero__contenido { position: relative; min-height: calc(100svh - 4.5rem); display: flex; flex-direction: column; justify-content: flex-end; padding-block: 2rem 2.5rem; }
+.pa-hero__contenido { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding-block: 2rem 2.5rem; }
 .pa-hero__logo { width: min(68vw, 300px); aspect-ratio: 2189 / 1276; margin-bottom: 1.25rem; position: relative; will-change: transform; transition: transform 600ms ease-out; }
 .pa-hero__logo img, .pa-hero__logo video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 /* El WebM es cuadrado (1080 × 1080) y el logo ocupa x 62–974, y 294–802: se escala para calzar con el SVG */
@@ -194,7 +196,7 @@ html:not(.pa-listo) .pa-seccion, html:not(.pa-listo) .pa-cierre { content-visibi
 .pa-hero__marco { display: none; }
 @media (min-width: 960px) {
   .pa-hero__media { display: none; }
-  .pa-hero__grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 3rem; align-items: center; min-height: calc(100svh - 4.5rem); padding-block: 3rem; }
+  .pa-hero__grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 3rem; align-items: center; min-height: 100svh; padding-block: 3rem; }
   .pa-hero__contenido { min-height: 0; padding: 0; }
   .pa-hero__marco { display: block; position: relative; border-radius: var(--pa-radio); overflow: hidden; aspect-ratio: 9 / 16; max-height: 78svh; justify-self: center; width: 100%; max-width: 420px; background: var(--hondo); }
   .pa-hero__marco video, .pa-hero__marco img { width: 100%; height: 100%; object-fit: cover; }
@@ -210,36 +212,48 @@ html:not(.pa-listo) .pa-seccion, html:not(.pa-listo) .pa-cierre { content-visibi
 @media (min-width: 960px) { .pa-queEs__grid { grid-template-columns: 1.2fr .8fr; gap: 4rem; align-items: start; } }
 
 /* ---- Destino ---- */
-.pa-destino__fotos { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-top: 2rem; }
-.pa-destino__fotos figure { margin: 0; aspect-ratio: 4 / 5; }
-.pa-destino__fotos figure:first-child { grid-column: 1 / -1; aspect-ratio: 1 / 1; }
+.pa-carrusel { --pa-margen: 1rem; position: relative; margin-top: 2rem; }
+@media (min-width: 720px) { .pa-carrusel { --pa-margen: 2rem; } }
+.pa-carrusel__pista { list-style: none; margin: 0 calc(-1 * var(--pa-margen, 1.25rem)); padding: 0 var(--pa-margen, 1.25rem) .5rem; display: flex; gap: .75rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pa-margen, 1.25rem); scrollbar-width: none; overscroll-behavior-x: contain; }
+.pa-carrusel__pista::-webkit-scrollbar { display: none; }
+.pa-carrusel__pista:focus-visible { outline: 2px solid var(--profundo); outline-offset: 4px; }
+.pa-carrusel__foto { flex: 0 0 82%; aspect-ratio: 4 / 5; scroll-snap-align: start; border-radius: var(--pa-radio); overflow: hidden; background: rgb(9 46 70 / .12); }
+.pa-carrusel__foto img { width: 100%; height: 100%; object-fit: cover; }
+.pa-carrusel__botones { display: flex; justify-content: flex-start; gap: .75rem; margin-top: 1rem; }
+.pa-carrusel__boton { width: 3rem; height: 3rem; border-radius: 50%; border: 1.5px solid var(--profundo); background: transparent; color: var(--profundo); display: grid; place-items: center; cursor: pointer; transition: background 200ms ease, color 200ms ease, opacity 200ms ease; }
+.pa-carrusel__boton svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pa-carrusel__boton:hover:not(:disabled) { background: var(--profundo); color: var(--espuma); }
+.pa-carrusel__boton:focus-visible { outline: 2px solid var(--profundo); outline-offset: 3px; }
+.pa-carrusel__boton:disabled { opacity: .35; cursor: default; }
+@media (min-width: 720px) { .pa-carrusel__foto { flex-basis: calc((100% - 1.5rem) / 2.4); } }
+@media (min-width: 1100px) { .pa-carrusel__foto { flex-basis: calc((100% - 2.25rem) / 3.3); } }
 .pa-siloe { margin-top: 1.5rem; max-width: 36rem; }
 .pa-siloe h3 { margin-bottom: .5rem; }
 @media (min-width: 960px) {
-  .pa-destino__fotos { grid-template-columns: 1.3fr 1fr 1fr; grid-template-rows: auto auto; }
-  .pa-destino__fotos figure:first-child { grid-column: auto; grid-row: span 2; aspect-ratio: auto; }
 }
 
 /* ---- Los ocho días ---- */
 .pa-dias__cabeza { max-width: 40rem; margin-bottom: 2rem; }
 .pa-dias__lista { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
-.pa-dia { border-radius: var(--pa-radio); overflow: hidden; display: grid; grid-template-columns: 38% 1fr; transition: transform 500ms ease, box-shadow 500ms ease; }
-.pa-dia__foto { aspect-ratio: 4 / 5; height: 100%; }
-.pa-dia__foto img { border-radius: 0; }
-.pa-dia__cuerpo { padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: .35rem; }
+.pa-dia { border-radius: var(--pa-radio); overflow: hidden; display: grid; grid-template-columns: auto 1fr; gap: .25rem 1rem; align-items: start; align-content: start; padding: 1.25rem 1.1rem; transition: transform 500ms ease, box-shadow 500ms ease; }
+.pa-dia__icono { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; border: 1.5px solid currentColor; }
+.pa-dia__icono svg { width: 1.6rem; height: 1.6rem; }
+.pa-dia__cuerpo { display: flex; flex-direction: column; gap: .35rem; }
 .pa-dia__etiqueta { font-size: .75rem; letter-spacing: .25em; font-weight: 500; text-transform: uppercase; }
 .pa-dia__intencion { font-size: 1.375rem; line-height: 1.75rem; font-weight: 700; margin: 0; }
 .pa-dia__practicas { font-size: .875rem; line-height: 1.3rem; margin: 0; }
+.pa .pa-dia__intencion, .pa .pa-dia__practicas { margin: 0; }
+.pa-dia__practicas { margin-top: .35rem !important; }
 .pa-dia--arena { background: var(--arena); color: var(--profundo); }
 .pa-dia--niebla { background: var(--niebla); color: var(--profundo); }
 .pa-dia--aqua { background: var(--aqua); color: var(--profundo); }
-.pa-dia--turquesa { background: var(--turquesa); color: var(--espuma); }
+.pa-dia--turquesa { background: var(--turquesa); color: var(--espuma); box-shadow: inset 0 0 0 1.5px var(--aqua); }
 .pa-dia--turquesa .pa-dia__intencion { font-size: 1.5rem; line-height: 1.9rem; }
 .pa-dia--turquesa .pa-dia__etiqueta, .pa-dia--turquesa .pa-dia__practicas { background: var(--aqua); color: var(--profundo); padding: .2rem .5rem; border-radius: 6px; align-self: flex-start; }
 .pa-dia--hondo { background: var(--hondo); color: var(--espuma); }
 .pa-dia--abismo { background: var(--abismo); color: var(--espuma); }
 .pa-dia--coral { background: var(--coral); color: var(--profundo); }
-.pa-dia.pa-dia--activo { box-shadow: 0 0 0 3px var(--espuma); transform: translateY(-4px); }
+.pa-dia.pa-dia--activo { box-shadow: 0 0 0 3px var(--espuma), inset 0 0 0 0 transparent; transform: translateY(-4px); }
 .pa-dias__nota { margin-top: 1.5rem; }
 
 .pa-perfil { display: none; }
@@ -257,8 +271,7 @@ html:not(.pa-listo) .pa-seccion, html:not(.pa-listo) .pa-cierre { content-visibi
   .pa-perfil__nodo:focus-visible circle { stroke: var(--coral); stroke-width: 4; }
   .pa-perfil__buzo { fill: var(--coral); }
   .pa-dias__lista { grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
-  .pa-dia { grid-template-columns: 1fr; }
-  .pa-dia__foto { height: auto; }
+  .pa-dia { grid-template-columns: 1fr; gap: 1rem; padding: 1.5rem 1.25rem; }
 }
 
 /* ---- Qué vas a vivir / incluye ---- */

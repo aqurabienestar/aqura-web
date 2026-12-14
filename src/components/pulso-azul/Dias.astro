@@ -1,5 +1,5 @@
 ---
-import Foto from './Foto.astro';
+import Icono from './Icono.astro';
 import type { ContenidoPulsoAzul } from '../../contenido/es/pulso-azul';
 
 interface Props { c: ContenidoPulsoAzul }
@@ -37,9 +37,7 @@ const trazo = `M 0 ${Y0} L ${puntos.map((p) => `${p.x.toFixed(1)} ${p.y.toFixed(
     <ol class="pa-dias__lista">
       {x.items.map((d) => (
         <li class={`pa-dia pa-dia--${d.fondo}`} id={`pa-dia-${d.n}`} data-pa-dia={d.n}>
-          <div class="pa-dia__foto">
-            <Foto class="pa-foto" src={`/pulso-azul/fotos/${d.foto}.webp`} alt={d.alt} width={960} height={1200} />
-          </div>
+          <span class="pa-dia__icono"><Icono nombre={d.icono} /></span>
           <div class="pa-dia__cuerpo">
             <span class="pa-dia__etiqueta">Día {d.n} · {d.nombre} · {d.fecha}</span>
             <h3 class="pa-dia__intencion">{d.intencion}</h3>

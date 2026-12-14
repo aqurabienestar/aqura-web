@@ -5,6 +5,11 @@ import type { ContenidoPulsoAzul } from '../../contenido/es/pulso-azul';
 interface Props { c: ContenidoPulsoAzul }
 const { c } = Astro.props;
 const x = c.destino;
+// Carrusel: las fotos del destino y las de cada día del itinerario
+const fotos = [
+  ...x.fotos,
+  ...c.dias.items.map((d) => ({ src: `/pulso-azul/fotos/${d.foto}.webp`, alt: d.alt, w: 960, h: 1200 })),
+];
 ---
 <section class="pa-seccion" id="destino" data-depth="aqua" data-nombre={x.nombre} aria-labelledby="pa-t-destino">
   <div class="pa-contenedor">
@@ -14,12 +19,22 @@ const x = c.destino;
       <h3 class="pa-h3">{x.siloeTitulo}</h3>
       <p>{x.siloe}</p>
     </div>
-    <div class="pa-destino__fotos">
-      {x.fotos.map((f) => (
-        <figure class="pa-aparece">
-          <Foto class="pa-foto" src={f.src} alt={f.alt} width={f.w} height={f.h} />
-        </figure>
-      ))}
+    <div class="pa-carrusel" data-pa-carrusel role="region" aria-roledescription="carrusel" aria-label={x.carrusel.etiqueta}>
+      <ul class="pa-carrusel__pista" data-pa-pista tabindex="0" aria-label={x.carrusel.etiqueta}>
+        {fotos.map((f, i) => (
+          <li class="pa-carrusel__foto" aria-label={`${i + 1} de ${fotos.length}`}>
+            <Foto class="pa-foto" src={f.src} alt={f.alt} width={f.w} height={f.h} />
+          </li>
+        ))}
+      </ul>
+      <div class="pa-carrusel__botones" data-pa-botones hidden>
+        <button type="button" class="pa-carrusel__boton" data-pa-mover="-1" aria-label={x.carrusel.anterior}>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+        <button type="button" class="pa-carrusel__boton" data-pa-mover="1" aria-label={x.carrusel.siguiente}>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" /></svg>
+        </button>
+      </div>
     </div>
   </div>
 </section>

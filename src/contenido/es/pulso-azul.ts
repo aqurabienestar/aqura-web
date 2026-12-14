@@ -43,6 +43,11 @@ const pulsoAzul = {
     // [[CONFIRMAR: una línea sobre Siloe y si la primera inmersión es a pasos de la habitación]]
     siloe:
       'Nos quedamos en Siloe Cove, frente al mar: un lugar tranquilo para descansar entre una práctica y otra, con el agua siempre cerca.',
+    carrusel: {
+      etiqueta: 'Fotos de San Andrés y del campamento',
+      anterior: 'Foto anterior',
+      siguiente: 'Foto siguiente',
+    },
     fotos: [
       { src: F + 'destino-naufragio.webp', alt: 'Apneísta sobre el naufragio', w: 1200, h: 1200 },
       { src: F + 'destino-estatua.webp', alt: 'Estatua sumergida en San Andrés', w: 1120, h: 1400 },
@@ -60,15 +65,15 @@ const pulsoAzul = {
     nota: 'El itinerario puede ajustarse según el clima y el mar.',
     // profundidad: 0 (superficie) a 1 (lo más hondo), para el perfil de inmersión
     items: [
-      { n: 1, fecha: 'vie 21', nombre: 'Llegada', intencion: 'Llegar. Dejar la prisa en tierra.', practicas: 'Bienvenida y círculo de intención', fondo: 'arena', profundidad: 0.08, foto: 'dia1-llegada', alt: 'Círculo de respiración junto a la piscina, de noche' },
-      { n: 2, fecha: 'sáb 22', nombre: 'Reconocimiento', intencion: 'Conocer el agua y conocerte en ella.', practicas: 'Introducción a la apnea, teoría y práctica, primera inmersión', fondo: 'niebla', profundidad: 0.28, foto: 'dia2-reconocimiento', alt: 'Calentamiento en la playa' },
-      { n: 3, fecha: 'dom 23', nombre: 'Confianza', intencion: 'Confiar en el cuerpo, en la línea y en quien te acompaña.', practicas: 'Boya y línea, respiración, compensación', fondo: 'aqua', profundidad: 0.48, foto: 'dia3-confianza', alt: 'Apneístas en la línea, de a dos' },
-      { n: 4, fecha: 'lun 24', nombre: 'Calma', intencion: 'El pulso baja. La mente también.', practicas: 'Apnea estática, paddle al atardecer', fondo: 'turquesa', profundidad: 0.68, foto: 'dia4-calma', alt: 'Paddle entre manglares' },
-      { n: 5, fecha: 'mar 25', nombre: 'Profundidad', intencion: 'Bajar sin forzar.', practicas: 'Profundización con acompañamiento, recuperación', fondo: 'hondo', profundidad: 1, foto: 'dia5-profundidad', alt: 'Apneísta subiendo por la línea' },
-      { n: 6, fecha: 'mié 26', nombre: 'Pausa', intencion: 'Subir a respirar. Jugar.', practicas: 'Inmersión libre en las estatuas, relajación', fondo: 'aqua', profundidad: 0.42, foto: 'dia6-pausa', alt: 'Apneísta nadando libre sobre el arrecife' },
-      { n: 7, fecha: 'jue 27', nombre: 'Misterio', intencion: 'Lo desconocido, con calma.', practicas: 'Naufragio y cueva, según el mar', fondo: 'abismo', profundidad: 0.74, foto: 'dia7-misterio', alt: 'Apneísta en la entrada de una cueva' },
+      { n: 1, icono: 'dia-llegada', fecha: 'vie 21', nombre: 'Llegada', intencion: 'Llegar. Dejar la prisa en tierra.', practicas: 'Bienvenida y círculo de intención', fondo: 'arena', profundidad: 0.08, foto: 'dia1-llegada', alt: 'Círculo de respiración junto a la piscina, de noche' },
+      { n: 2, icono: 'dia-reconocimiento', fecha: 'sáb 22', nombre: 'Reconocimiento', intencion: 'Conocer el agua y conocerte en ella.', practicas: 'Introducción a la apnea, teoría y práctica, primera inmersión', fondo: 'niebla', profundidad: 0.28, foto: 'dia2-reconocimiento', alt: 'Calentamiento en la playa' },
+      { n: 3, icono: 'dia-confianza', fecha: 'dom 23', nombre: 'Confianza', intencion: 'Confiar en el cuerpo, en la línea y en quien te acompaña.', practicas: 'Boya y línea, respiración, compensación', fondo: 'aqua', profundidad: 0.48, foto: 'dia3-confianza', alt: 'Apneístas en la línea, de a dos' },
+      { n: 4, icono: 'dia-calma', fecha: 'lun 24', nombre: 'Calma', intencion: 'El pulso baja. La mente también.', practicas: 'Apnea estática, paddle al atardecer', fondo: 'turquesa', profundidad: 0.68, foto: 'dia4-calma', alt: 'Paddle entre manglares' },
+      { n: 5, icono: 'dia-profundidad', fecha: 'mar 25', nombre: 'Profundidad', intencion: 'Bajar sin forzar.', practicas: 'Profundización con acompañamiento, recuperación', fondo: 'hondo', profundidad: 1, foto: 'dia5-profundidad', alt: 'Apneísta subiendo por la línea' },
+      { n: 6, icono: 'dia-pausa', fecha: 'mié 26', nombre: 'Pausa', intencion: 'Subir a respirar. Jugar.', practicas: 'Inmersión libre en las estatuas, relajación', fondo: 'aqua', profundidad: 0.42, foto: 'dia6-pausa', alt: 'Apneísta nadando libre sobre el arrecife' },
+      { n: 7, icono: 'dia-misterio', fecha: 'jue 27', nombre: 'Misterio', intencion: 'Lo desconocido, con calma.', practicas: 'Naufragio y cueva, según el mar', fondo: 'abismo', profundidad: 0.74, foto: 'dia7-misterio', alt: 'Apneísta en la entrada de una cueva' },
       // [[CONFIRMAR: noche de la cena de cierre]]
-      { n: 8, fecha: 'vie 28', nombre: 'Despedida', intencion: 'Volver a la luz con algo nuevo.', practicas: 'Círculo de cierre y regreso. La cena de cierre es la última noche juntos.', fondo: 'coral', profundidad: 0.04, foto: 'dia8-despedida', alt: 'Atardecer sobre el mar' },
+      { n: 8, icono: 'dia-despedida', fecha: 'vie 28', nombre: 'Despedida', intencion: 'Volver a la luz con algo nuevo.', practicas: 'Círculo de cierre y regreso. La cena de cierre es la última noche juntos.', fondo: 'coral', profundidad: 0.04, foto: 'dia8-despedida', alt: 'Atardecer sobre el mar' },
     ],
   },
 
@@ -109,7 +114,7 @@ const pulsoAzul = {
       'Cenas (excepto la de cierre)',
       'Almuerzo del día de llegada y del día de salida',
       'Equipo personal',
-      'Habitación privada (suplemento, ver hospedaje)',
+      'Habitación privada (tiene un costo adicional, ver hospedaje)',
     ],
     foto: { src: F + 'incluye-almuerzo.webp', alt: 'Almuerzo en grupo en Siloe Cove', w: 1400, h: 1050 },
   },
@@ -286,7 +291,7 @@ const pulsoAzul = {
       { pregunta: '¿Qué pasa si no nado muy bien?', respuesta: 'Necesitas saber nadar y sentirte a gusto en el agua. Si tienes dudas, escríbenos y lo conversamos.' },
       { pregunta: '¿Puedo ir sin compañía?', respuesta: 'Claro. La mayoría llega así y se va con un grupo.' },
       { pregunta: '¿Pueden ir menores de edad?', respuesta: 'Sí, de 14 a 17 años, con autorización firmada de madre, padre o acudiente.' },
-      { pregunta: '¿El hospedaje es compartido?', respuesta: 'Sí, compartido y mixto, en el bungalow de Siloe Cove. Si vienes en pareja, puedes pedir habitación privada con suplemento.' },
+      { pregunta: '¿El hospedaje es compartido?', respuesta: 'Sí, compartido y mixto, en el bungalow de Siloe Cove. Si vienes en pareja, puedes pedir habitación privada pagando un valor adicional.' },
       { pregunta: '¿Qué equipo necesito?', respuesta: 'Máscara, snorkel, aletas y traje. Si no tienes, te orientamos.' },
       { pregunta: '¿Cómo llego a San Andrés?', respuesta: 'En avión desde las principales ciudades de Colombia. La tarjeta de turismo se paga al viajar. Los traslados al aeropuerto no están incluidos.' },
       { pregunta: '¿Qué pasa si el mar no está bueno?', respuesta: 'Cambiamos el plan del día. Tu seguridad va primero.' },

@@ -33,6 +33,8 @@ interface Props {
   iconos?: { png32: string; png180: string; tema: string };
   /** false en páginas que no usan Qartella arriba del pliegue (como /pulso-azul). */
   precargarQartella?: boolean;
+  /** Sin la barra superior de AQURA (páginas con marca propia, como /pulso-azul). */
+  sinHeader?: boolean;
 }
 
 const idioma = idiomaDesdeUrl(Astro.url);
@@ -48,6 +50,7 @@ const {
   imagenOg,
   iconos,
   precargarQartella = true,
+  sinHeader = false,
 } = Astro.props;
 
 const tituloCompleto = tituloExacto ? tituloExacto : titulo ? `${titulo} · ${t.meta.tituloSitio}` : t.meta.tituloSitio;
@@ -100,7 +103,7 @@ const canonica = new URL(Astro.url.pathname, Astro.site);
   </head>
   <body>
     <a class="saltar-contenido" href="#contenido">{t.ui.saltarContenido}</a>
-    <Header whatsappMensaje={whatsappNumero ? t.whatsapp.mensajePorDefecto : whatsappMensaje} sinAlterno={sinAlterno} />
+    {!sinHeader && <Header whatsappMensaje={whatsappNumero ? t.whatsapp.mensajePorDefecto : whatsappMensaje} sinAlterno={sinAlterno} />}
     <main id="contenido" tabindex="-1">
       <slot />
     </main>
