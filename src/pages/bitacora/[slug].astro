@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Texto from '../../components/Texto.astro';
-import FotoPendiente from '../../components/FotoPendiente.astro';
+import FotoSitio from '../../components/FotoSitio.astro';
 import b from '../../contenido/es/bitacora';
 import type { EntradaBitacora } from '../../contenido/tipos';
 
@@ -25,7 +25,7 @@ const { entrada } = Astro.props;
       </a>
       <span class="antetitulo">{b.meta.titulo}</span>
       <h1>{entrada.titulo}</h1>
-      <FotoPendiente archivo={entrada.foto} class="articulo__portada" />
+      <FotoSitio archivo={entrada.foto} class="articulo__portada" prioridad />
     </header>
 
     {entrada.notaSeguridad && (

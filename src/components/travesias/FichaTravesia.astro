@@ -1,6 +1,6 @@
 ---
 // Contenido de la página de una travesía: pasada (qué se hizo) o por venir (qué incluye y reserva).
-import FotoPendiente from '../FotoPendiente.astro';
+import FotoSitio from '../FotoSitio.astro';
 import Texto from '../Texto.astro';
 import BotonWhatsapp from '../BotonWhatsapp.astro';
 import type { PaginaTravesias, Travesia } from '../../contenido/tipos';
@@ -63,7 +63,7 @@ const p = v.proxima;
     <section aria-labelledby="t-fotos">
       <h2 id="t-fotos">{e.fotos}</h2>
       <div class="galeria">
-        {galeria.map((archivo) => <FotoPendiente archivo={archivo} />)}
+        {galeria.map((archivo) => <FotoSitio archivo={archivo} />)}
       </div>
     </section>
   </div>

@@ -1,7 +1,7 @@
 ---
 import BotonWhatsapp from '../BotonWhatsapp.astro';
 import Texto from '../Texto.astro';
-import FotoPendiente from '../FotoPendiente.astro';
+import FotoSitio from '../FotoSitio.astro';
 import type { PaginaHome } from '../../contenido/tipos';
 
 interface Props {
@@ -26,7 +26,7 @@ const { datos } = Astro.props;
     </div>
   </div>
   <div class="contenedor portada__franja">
-    <FotoPendiente archivo={datos.foto} proporcion="21 / 9" />
+    <FotoSitio archivo={datos.foto} proporcion="21 / 9" sizes="(min-width: 1152px) 72rem, 100vw" prioridad />
   </div>
 </section>
 
@@ -43,7 +43,7 @@ const { datos } = Astro.props;
   .portada__frase { margin-bottom: var(--espacio-5); }
   .portada__franja { margin-top: var(--espacio-8); }
   @media (max-width: 719px) {
-    .portada__franja :global(.foto-pendiente) { aspect-ratio: 4 / 3 !important; }
+    .portada__franja :global(.foto-sitio) { aspect-ratio: 4 / 3 !important; }
   }
 
   .credenciales {

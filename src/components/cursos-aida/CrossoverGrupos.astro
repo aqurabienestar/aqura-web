@@ -1,6 +1,6 @@
 ---
 import BotonWhatsapp from '../BotonWhatsapp.astro';
-import FotoPendiente from '../FotoPendiente.astro';
+import FotoSitio from '../FotoSitio.astro';
 import type { PaginaCursosAida } from '../../contenido/tipos';
 
 interface Props {
@@ -23,7 +23,7 @@ const { crossover, grupos, etiquetaPrecio } = Astro.props;
     </article>
 
     <article class="tarjeta tarjeta--borde" id="grupos" aria-labelledby="t-grupos">
-      <FotoPendiente archivo={grupos.foto} proporcion="21 / 9" class="tarjeta__foto" />
+      <FotoSitio archivo={grupos.foto} proporcion="21 / 9" class="tarjeta__foto" />
       <h2 id="t-grupos">{grupos.titulo}</h2>
       <p>{grupos.texto}</p>
       <ul class="tarjeta__lista">

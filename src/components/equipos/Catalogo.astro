@@ -1,6 +1,6 @@
 ---
 import BotonWhatsapp from '../BotonWhatsapp.astro';
-import FotoPendiente from '../FotoPendiente.astro';
+import FotoSitio from '../FotoSitio.astro';
 import Texto from '../Texto.astro';
 import type { PaginaEquipos } from '../../contenido/tipos';
 
@@ -17,7 +17,7 @@ const { datos, comoPedir } = Astro.props;
       {datos.productos.map((p, i) => (
         <li>
           <article class="producto" aria-labelledby={`t-producto-${i}`}>
-            <FotoPendiente archivo={p.fotoArchivo} />
+            <FotoSitio archivo={p.fotoArchivo} respaldo />
             <div class="producto__cuerpo">
               <span class="producto__estado">{p.estado}</span>
               <h3 id={`t-producto-${i}`}>{p.nombre}</h3>

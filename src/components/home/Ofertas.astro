@@ -1,6 +1,6 @@
 ---
 import Texto from '../Texto.astro';
-import FotoPendiente from '../FotoPendiente.astro';
+import FotoSitio from '../FotoSitio.astro';
 import { idiomaDesdeUrl, rutaEn } from '../../i18n';
 import type { PaginaHome } from '../../contenido/tipos';
 
@@ -17,7 +17,7 @@ const idioma = idiomaDesdeUrl(Astro.url);
       {datos.items.map((o) => (
         <li>
           <a class:list={['oferta', o.tono === 'azul' ? 'fondo-azul' : 'fondo-aqua']} href={rutaEn(idioma, o.enlace.ruta)}>
-            <FotoPendiente archivo={o.foto} proporcion="16 / 9" class="oferta__foto" />
+            <FotoSitio archivo={o.foto} proporcion="16 / 9" class="oferta__foto" />
             <span class="oferta__ante">{o.antetitulo}</span>
             <h3 class="oferta__titulo">{o.titulo}</h3>
             <p class="oferta__texto"><Texto texto={o.texto} /></p>

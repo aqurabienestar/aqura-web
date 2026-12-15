@@ -1,7 +1,7 @@
 ---
 // Encabezado de página interior: antetítulo, H1, frase y, opcionalmente, párrafo, botón de WhatsApp y foto.
 import BotonWhatsapp from './BotonWhatsapp.astro';
-import FotoPendiente from './FotoPendiente.astro';
+import FotoSitio from './FotoSitio.astro';
 import Texto from './Texto.astro';
 import type { EncabezadoDatos } from '../contenido/tipos';
 
@@ -22,7 +22,7 @@ const conFoto = Boolean(datos.foto);
         {datos.parrafo && <p class="encabezado__parrafo"><Texto texto={datos.parrafo} /></p>}
         {datos.boton && <BotonWhatsapp texto={datos.boton.texto} mensaje={datos.boton.mensaje} grande />}
       </div>
-      <FotoPendiente archivo={datos.foto!} />
+      <FotoSitio archivo={datos.foto!} prioridad />
     </div>
   ) : (
     <div class:list={['contenedor', 'encabezado__grid', { 'encabezado__grid--doble': conDetalle }]}>

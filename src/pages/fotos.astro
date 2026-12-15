@@ -33,7 +33,7 @@ const conteo = (formato: Formato) => lista.filter((f) => f.formato === formato).
             <tbody>
               {deLaPagina.map((f) => (
                 <tr>
-                  <td><code>{f.archivo}</code></td>
+                  <td><code>{f.archivo}</code>{!f.alt && <span class="por-definir">Pendiente</span>}</td>
                   <td>{f.seccion}</td>
                   <td>{f.descripcion}{f.nota && <span class="fotos__nota">{f.nota}</span>}</td>
                   <td class="fotos__formato">

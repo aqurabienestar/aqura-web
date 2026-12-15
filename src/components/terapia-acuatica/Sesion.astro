@@ -1,5 +1,5 @@
 ---
-import FotoPendiente from '../FotoPendiente.astro';
+import FotoSitio from '../FotoSitio.astro';
 import type { PaginaTerapia } from '../../contenido/tipos';
 
 interface Props {
@@ -21,7 +21,7 @@ const listas = [datos.antes, datos.despues, datos.reprogramar];
           </div>
         ))}
       </dl>
-      <FotoPendiente archivo={datos.foto} />
+      <FotoSitio archivo={datos.foto} />
     </div>
 
     <div class="sesion__listas">

@@ -1,7 +1,7 @@
 ---
 // Próxima travesía, adelanto de Equipos y última entrada de la Bitácora.
 import ProximaTravesia from '../ProximaTravesia.astro';
-import FotoPendiente from '../FotoPendiente.astro';
+import FotoSitio from '../FotoSitio.astro';
 import Texto from '../Texto.astro';
 import { idiomaDesdeUrl, rutaEn } from '../../i18n';
 import type { PaginaHome } from '../../contenido/tipos';
@@ -19,7 +19,7 @@ const idioma = idiomaDesdeUrl(Astro.url);
 <!-- Equipos -->
 <section class="seccion bloque" aria-labelledby="t-equipos">
   <div class="contenedor bloque__grid bloque__grid--foto">
-    <FotoPendiente archivo={equipos.fotoArchivo} />
+    <FotoSitio archivo={equipos.fotoArchivo} />
     <div>
       <span class="antetitulo">{equipos.antetitulo}</span>
       <h2 id="t-equipos">{equipos.titulo}</h2>
@@ -34,7 +34,7 @@ const idioma = idiomaDesdeUrl(Astro.url);
 <section class="seccion bloque" aria-labelledby="t-bitacora">
   <div class="contenedor">
     <span class="antetitulo">{bitacora.antetitulo}</span>
-    <FotoPendiente archivo={bitacora.foto} proporcion="21 / 9" class="entrada-blog__foto" />
+    <FotoSitio archivo={bitacora.foto} proporcion="21 / 9" class="entrada-blog__foto" />
     <article class="entrada-blog">
       <h2 id="t-bitacora" class="entrada-blog__titulo">
         <a href={rutaEn(idioma, bitacora.enlace.ruta)}>{bitacora.titulo}</a>

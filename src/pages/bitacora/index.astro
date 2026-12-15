@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import EncabezadoPagina from '../../components/EncabezadoPagina.astro';
 import Texto from '../../components/Texto.astro';
-import FotoPendiente from '../../components/FotoPendiente.astro';
+import FotoSitio from '../../components/FotoSitio.astro';
 import b from '../../contenido/es/bitacora';
 ---
 <BaseLayout titulo={b.meta.titulo} descripcion={b.meta.descripcion} whatsappMensaje={b.meta.whatsapp} sinAlterno>
@@ -12,7 +12,7 @@ import b from '../../contenido/es/bitacora';
   <div class="contenedor entradas">
     {b.entradas.map((entrada) => (
       <article class="entrada-item" aria-labelledby={`t-${entrada.slug}`}>
-        <FotoPendiente archivo={entrada.foto} proporcion="21 / 9" class="entrada-item__foto" />
+        <FotoSitio archivo={entrada.foto} proporcion="21 / 9" class="entrada-item__foto" />
         <h2 id={`t-${entrada.slug}`}>
           <a href={`/bitacora/${entrada.slug}`}>{entrada.titulo}</a>
         </h2>

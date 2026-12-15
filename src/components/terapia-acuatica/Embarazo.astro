@@ -1,5 +1,6 @@
 ---
-import FotoPendiente from '../FotoPendiente.astro';
+import FotoSitio from '../FotoSitio.astro';
+import { fotos } from '../../contenido/fotos';
 import Texto from '../Texto.astro';
 import type { PaginaTerapia } from '../../contenido/tipos';
 
@@ -9,8 +10,8 @@ interface Props {
 const { datos } = Astro.props;
 ---
 <section class="seccion embarazo" id="embarazo" aria-labelledby="t-embarazo">
-  <div class="contenedor embarazo__grid">
-    <FotoPendiente archivo={datos.foto} />
+  <div class:list={['contenedor', { embarazo__grid: fotos[datos.foto]?.alt }]}>
+    <FotoSitio archivo={datos.foto} />
     <div class="embarazo__texto">
       <h2 id="t-embarazo">{datos.titulo}</h2>
       {datos.parrafos.map((p) => <p>{p}</p>)}

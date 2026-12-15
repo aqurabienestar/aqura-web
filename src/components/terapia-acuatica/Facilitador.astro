@@ -1,5 +1,5 @@
 ---
-import FotoPendiente from '../FotoPendiente.astro';
+import FotoSitio from '../FotoSitio.astro';
 import type { PaginaTerapia } from '../../contenido/tipos';
 
 interface Props {
@@ -9,7 +9,7 @@ const { datos } = Astro.props;
 ---
 <section class="seccion facilitador" aria-labelledby="t-facilitador">
   <div class="contenedor facilitador__grid">
-    <FotoPendiente archivo={datos.foto} class="facilitador__foto" />
+    <FotoSitio archivo={datos.foto} class="facilitador__foto" />
     <div>
       <h2 id="t-facilitador">{datos.titulo}</h2>
       <p class="facilitador__nombre">{datos.nombre}</p>

@@ -1,6 +1,6 @@
 ---
 import Texto from '../Texto.astro';
-import FotoPendiente from '../FotoPendiente.astro';
+import FotoSitio from '../FotoSitio.astro';
 import { idiomaDesdeUrl, rutaEn } from '../../i18n';
 import type { PaginaTravesias, Travesia } from '../../contenido/tipos';
 
@@ -14,7 +14,7 @@ const idioma = idiomaDesdeUrl(Astro.url);
 <a class="tarjeta-travesia" href={rutaEn(idioma, t.ruta ?? `/travesias/${t.slug}`)}>
   {t.imagen
     ? <img class="tarjeta-travesia__foto tarjeta-travesia__img" src={t.imagen.src} alt={t.imagen.alt} width={t.imagen.w} height={t.imagen.h} loading="lazy" decoding="async" />
-    : <FotoPendiente archivo={t.fotoArchivo} class="tarjeta-travesia__foto" />}
+    : <FotoSitio archivo={t.fotoArchivo} class="tarjeta-travesia__foto" sizes="(min-width: 720px) 24rem, 100vw" />}
   <span class="tarjeta-travesia__tipo"><span class="sr-only">{e.tipo}: </span><Texto texto={t.tipo} /></span>
   <h3 class="tarjeta-travesia__nombre">{t.nombre}</h3>
   <p class="tarjeta-travesia__datos">

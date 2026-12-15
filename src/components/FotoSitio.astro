@@ -1,0 +1,57 @@
+---
+// Foto del sitio: la clave y el texto alternativo están en src/contenido/fotos.ts; los archivos, en public/img/
+// (<clave>.webp y <clave>-800.webp). Si la foto aún no ha llegado no muestra nada, o un panel de marca con "respaldo".
+import { foto, proporcionDe } from '../contenido/fotos';
+
+interface Props {
+  archivo: string;
+  /** Sobrescribe la proporción del registro (por ejemplo, para encajar en una tarjeta). */
+  proporcion?: string;
+  class?: string;
+  /** Foto visible al abrir la página: se descarga de inmediato. */
+  prioridad?: boolean;
+  /** Ancho que ocupa en pantalla (atributo sizes). */
+  sizes?: string;
+  /** Si falta la foto, deja un panel con el isotipo en su lugar. */
+  respaldo?: boolean;
+}
+const {
+  archivo, proporcion, class: clase, prioridad = false, respaldo = false,
+  sizes = '(min-width: 960px) 34rem, 100vw',
+} = Astro.props;
+const f = foto(archivo);
+const ancho = f.formato === 'horizontal' ? 1600 : 1200;
+const alto = Math.round(ancho / { horizontal: 3 / 2, cuadrada: 1, vertical: 4 / 5 }[f.formato]);
+const estilo = `aspect-ratio: ${proporcion ?? proporcionDe[f.formato]}`;
+---
+{f.alt ? (
+  <img
+    class:list={['foto-sitio', clase]}
+    style={estilo}
+    src={`/img/${archivo}.webp`}
+    srcset={`/img/${archivo}-800.webp 800w, /img/${archivo}.webp ${ancho}w`}
+    sizes={sizes}
+    alt={f.alt}
+    width={ancho}
+    height={alto}
+    loading={prioridad ? 'eager' : 'lazy'}
+    fetchpriority={prioridad ? 'high' : undefined}
+    decoding="async"
+  />
+) : respaldo && (
+  <div class:list={['foto-respaldo', clase]} style={estilo} aria-hidden="true">
+    <img src="/logos/aqura-isotipo-turquesa.png" alt="" width="886" height="946" loading="lazy" />
+  </div>
+)}
+
+<style>
+  .foto-sitio { display: block; width: 100%; height: auto; object-fit: cover; border-radius: var(--radio-md); }
+  .foto-respaldo {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    border-radius: var(--radio-md);
+    background: linear-gradient(160deg, rgb(68 216 197 / 0.18), rgb(0 183 182 / 0.10) 55%, rgb(0 104 122 / 0.12));
+  }
+  .foto-respaldo img { width: clamp(2.5rem, 18%, 5rem); height: auto; opacity: 0.4; }
+</style>

@@ -1,5 +1,5 @@
 ---
-import FotoPendiente from '../FotoPendiente.astro';
+import FotoSitio from '../FotoSitio.astro';
 import type { PaginaTerapia } from '../../contenido/tipos';
 
 interface Props {
@@ -18,7 +18,7 @@ const { datos } = Astro.props;
         ))}
         <p class="que-es__firma">{datos.firma}</p>
       </div>
-      <FotoPendiente archivo={datos.foto} class="que-es__foto" />
+      <FotoSitio archivo={datos.foto} class="que-es__foto" />
     </div>
 
     <h3 class="que-es__tecnicas">{datos.tituloTecnicas}</h3>

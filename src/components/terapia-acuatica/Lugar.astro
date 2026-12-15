@@ -1,5 +1,6 @@
 ---
-import FotoPendiente from '../FotoPendiente.astro';
+import FotoSitio from '../FotoSitio.astro';
+import { fotos } from '../../contenido/fotos';
 import type { PaginaTerapia } from '../../contenido/tipos';
 
 interface Props {
@@ -8,7 +9,7 @@ interface Props {
 const { datos } = Astro.props;
 ---
 <section class="seccion lugar" aria-labelledby="t-lugar">
-  <div class="contenedor lugar__grid">
+  <div class:list={['contenedor', { lugar__grid: fotos[datos.foto]?.alt }]}>
     <div>
       <h2 id="t-lugar">{datos.titulo}</h2>
       {datos.sitios.map((s) => (
@@ -20,7 +21,7 @@ const { datos } = Astro.props;
       </p>
       <p class="lugar__nota">{datos.nota}</p>
     </div>
-    <FotoPendiente archivo={datos.foto} />
+    <FotoSitio archivo={datos.foto} />
   </div>
 </section>
 

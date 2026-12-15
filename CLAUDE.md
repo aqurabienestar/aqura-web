@@ -80,7 +80,7 @@ Menú: `Apnea ▾ (Cursos AIDA · Sesiones) | Terapia Acuática | Travesías | E
   - `/estilos` es la página de referencia interna (noindex, fuera del menú). `/` y `/en/` son marcadores `[POR DEFINIR]`.
 - [x] Cursos AIDA (ES) · 2026-11-19
   - Contenido en `src/contenido/es/cursos-aida.ts` (tipos en `src/contenido/tipos.ts`); secciones en `src/components/cursos-aida/`.
-  - Componentes reutilizables: `Texto` (resalta `[POR DEFINIR]`), `BotonWhatsapp`, `FotoPendiente`, `PreguntasFrecuentes`, `CierreWhatsapp`.
+  - Componentes reutilizables: `Texto` (resalta `[POR DEFINIR]`), `BotonWhatsapp`, `FotoSitio`, `PreguntasFrecuentes`, `CierreWhatsapp`.
   - Pendiente de Sergio: fotos (encabezado y una por nivel), próximas fechas, qué incluye el precio, política de cancelación, equipo propio, requisito no logrado, precio de nivelación. El cierre reutiliza la frase del encabezado hasta tener texto propio.
 - [x] Sesiones personalizadas (ES) · 2026-11-19
   - Contenido en `src/contenido/es/sesiones.ts`; secciones en `src/components/sesiones/`.
@@ -100,7 +100,10 @@ Menú: `Apnea ▾ (Cursos AIDA · Sesiones) | Terapia Acuática | Travesías | E
   - Fuente: `docs/janzu.md` (documento maestro). Usar solo secciones `[PUBLICABLE]` y respetar sus alertas (§0).
   - Contenido en `src/contenido/es/terapia-acuatica.ts`; secciones en `src/components/terapia-acuatica/`. Precios ocultos por decisión de Sergio (`inversion.mostrarPrecios: false`): la web remite a WhatsApp.
   - Pendiente de Sergio: protocolo en embarazo, política de cancelación y vigencia del paquete, reescribir el texto poético con voz propia.
-- [x] Fotos: registro central en `src/contenido/fotos.ts` (32 fotos). `/fotos` (interna, noindex) las lista por página. `FotoPendiente` falla en el build si pide una foto que no está registrada.
+- [x] Fotos del sitio · 2026-12-15: registro central en `src/contenido/fotos.ts` (32 fotos; 28 puestas). `/fotos` (interna, noindex) las lista y marca las pendientes.
+  - `FotoSitio` muestra `public/img/<clave>.webp` (y `-800.webp` para celular) si la foto tiene `alt` en el registro; sin `alt` no muestra nada, o un panel con el isotipo si se pide `respaldo`. Falla en el build si la foto no está registrada.
+  - Originales en `../../Imagenes y Videos Pagina WEB AQURA` (no se tocan). Exportar recortadas, en webp y sin metadatos (traen GPS).
+  - Pendientes: embarazo, piscina de Aventuragua, boya de segunda mano y boya nueva. Por confirmar con Sergio: las tres de República Dominicana (asignadas por fecha) y que la boya amarilla del encabezado de Equipos sea la v5.
 - [x] Pulso Azul · Freediving Camp 2027 · 2026-12-14: `/pulso-azul`, construida desde `BRIEF_pulso-azul.md` v2 (marca propia: Poppins y colores de Pulso Azul).
   - Datos editables (precios, fechas, pagos, links, bios, `formUrl`, píxeles): `public/pulso-azul/pulso-azul.data.json`. Textos: `src/contenido/es/pulso-azul.ts`. Cálculos compartidos: `src/lib/pulso-azul.ts`.
   - Secciones en `src/components/pulso-azul/`; estilos en `src/styles/pulso-azul.css`; JS propio (~16 KB, sin librerías) en `src/scripts/pulso-azul/`.

@@ -1,6 +1,6 @@
 ---
 import BotonWhatsapp from '../BotonWhatsapp.astro';
-import FotoPendiente from '../FotoPendiente.astro';
+import FotoSitio from '../FotoSitio.astro';
 import type { PaginaCursosAida } from '../../contenido/tipos';
 
 interface Props {
@@ -23,7 +23,7 @@ const { datos } = Astro.props;
       <BotonWhatsapp texto={datos.boton.texto} mensaje={datos.boton.mensaje} grande />
     </div>
 
-    <FotoPendiente archivo={datos.fotoArchivo} class="encabezado__foto" />
+    <FotoSitio archivo={datos.fotoArchivo} class="encabezado__foto" prioridad />
   </div>
 </section>
 
