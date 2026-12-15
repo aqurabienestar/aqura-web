@@ -241,7 +241,7 @@ const cursosAida: PaginaCursosAida = {
       { pregunta: '¿Tengo que saber nadar bien?', respuesta: 'Para AIDA 1 basta con nadar 100 m sin parar. Para AIDA 2, 200 m sin aletas o 300 m con aletas, máscara y snorkel.' },
       { pregunta: '¿Puedo hacer el curso con 16 o 17 años?', respuesta: 'Sí, con autorización firmada de tus padres.' },
       { pregunta: '¿La certificación sirve fuera de Colombia?', respuesta: 'Sí. La certificación AIDA es internacional.' },
-      { pregunta: '¿Qué es la nivelación?', respuesta: 'Una evaluación para quien no tiene la certificación anterior pero sí el nivel. Precio: [POR DEFINIR]' },
+      { pregunta: '¿Qué es la nivelación?', respuesta: 'Una evaluación para quien no tiene la certificación anterior pero sí el nivel.' }, // falta el precio
       { pregunta: '¿Necesito equipo propio?', respuesta: '[POR DEFINIR]' },
       { pregunta: '¿Dónde se hacen los cursos?', respuesta: 'Depende de la fecha: algunas Travesías incluyen certificación y los grupos privados eligen su destino. Escríbeme por WhatsApp y te doy fechas y lugar concretos.' },
       { pregunta: '¿Qué pasa si no logro algún requisito durante el curso?', respuesta: '[POR DEFINIR]' },

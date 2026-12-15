@@ -1,6 +1,7 @@
 ---
 // Contenido de la página de una travesía: pasada (qué se hizo) o por venir (qué incluye y reserva).
 import FotoSitio from '../FotoSitio.astro';
+import { definido } from '../../lib/pendiente';
 import Texto from '../Texto.astro';
 import BotonWhatsapp from '../BotonWhatsapp.astro';
 import type { PaginaTravesias, Travesia } from '../../contenido/tipos';
@@ -16,7 +17,7 @@ const datos = [
   { etiqueta: e.lugar, valor: v.lugar },
   { etiqueta: e.conQuien, valor: v.conQuien },
   { etiqueta: e.certificacion, valor: v.certificacion },
-];
+].filter((d) => definido(d.valor));
 // Portada (_01) + dos fotos más de la galería (_02, _03)
 const galeria = [1, 2, 3].map((n) => v.fotoArchivo.replace(/_01$/, `_0${n}`));
 const p = v.proxima;
@@ -53,7 +54,7 @@ const p = v.proxima;
           </div>
         ))}
       </dl>
-    ) : (
+    ) : definido(v.queSeHizo) && (
       <section aria-labelledby="t-que">
         <h2 id="t-que">{e.queSeHizo}</h2>
         <p class="lectura"><Texto texto={v.queSeHizo} /></p>

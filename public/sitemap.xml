@@ -1,9 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Solo las páginas ya lanzadas. El resto del sitio sigue en borrador (src/sitio.mjs → BORRADOR). -->
+<!-- Páginas lanzadas. Agregar aquí las nuevas: Bitácora e inglés cuando se publiquen. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://aqura.com.co/pulso-azul/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://aqura.com.co/</loc><priority>1.0</priority></url>
+  <url><loc>https://aqura.com.co/pulso-azul/</loc><priority>1.0</priority></url>
+  <url><loc>https://aqura.com.co/apnea/cursos-aida/</loc><priority>0.9</priority></url>
+  <url><loc>https://aqura.com.co/terapia-acuatica/</loc><priority>0.9</priority></url>
+  <url><loc>https://aqura.com.co/apnea/sesiones/</loc><priority>0.8</priority></url>
+  <url><loc>https://aqura.com.co/travesias/</loc><priority>0.8</priority></url>
+  <url><loc>https://aqura.com.co/equipos/</loc><priority>0.6</priority></url>
+  <url><loc>https://aqura.com.co/contacto/</loc><priority>0.6</priority></url>
+  <url><loc>https://aqura.com.co/travesias/certificacion-aida-republica-dominicana/</loc><priority>0.4</priority></url>
+  <url><loc>https://aqura.com.co/travesias/azul-sapsurro/</loc><priority>0.4</priority></url>
+  <url><loc>https://aqura.com.co/travesias/campamento-san-andres/</loc><priority>0.4</priority></url>
+  <url><loc>https://aqura.com.co/travesias/inmersion-pacifico/</loc><priority>0.4</priority></url>
+  <url><loc>https://aqura.com.co/privacidad/</loc><priority>0.2</priority></url>
 </urlset>

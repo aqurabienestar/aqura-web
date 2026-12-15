@@ -27,10 +27,10 @@ const travesias: PaginaTravesias = {
       { etiqueta: 'Tipo', valor: 'Campamento' },
     ],
     boton: {
-      texto: 'Lista de espera por WhatsApp',
+      texto: 'Preguntar por WhatsApp',
       mensaje: 'Hola Sergio, quiero información sobre Pulso Azul 2027.',
     },
-    enlace: { texto: 'Ver Pulso Azul 2027', ruta: '/pulso-azul' },
+    enlace: { texto: 'Inscripciones abiertas', ruta: '/pulso-azul' },
   },
 
   // Pulso Azul · Freediving Camp 2027: página propia en /pulso-azul (datos de pago en pulso-azul.data.json)
@@ -120,11 +120,12 @@ const travesias: PaginaTravesias = {
   },
 
   cierreTravesia: {
-    titulo: 'Próxima travesía',
+    titulo: 'Próxima travesía: Pulso Azul 2027',
     boton: {
-      texto: 'Lista de espera por WhatsApp',
-      mensaje: 'Hola Sergio, quiero estar en la lista de espera de la próxima travesía.',
+      texto: 'Preguntar por WhatsApp',
+      mensaje: 'Hola Sergio, quiero información sobre Pulso Azul 2027.',
     },
+    enlace: { texto: 'Inscripciones abiertas', ruta: '/pulso-azul' },
   },
 };
 

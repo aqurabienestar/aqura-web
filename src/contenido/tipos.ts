@@ -71,6 +71,7 @@ export interface Cierre {
   titulo: string;
   acento?: string;
   boton: Boton;
+  enlace?: Enlace;
 }
 
 export interface ProximaTravesiaDatos {

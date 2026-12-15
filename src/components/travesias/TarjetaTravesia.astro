@@ -1,4 +1,5 @@
 ---
+import { definido } from '../../lib/pendiente';
 import Texto from '../Texto.astro';
 import FotoSitio from '../FotoSitio.astro';
 import { idiomaDesdeUrl, rutaEn } from '../../i18n';
@@ -15,7 +16,7 @@ const idioma = idiomaDesdeUrl(Astro.url);
   {t.imagen
     ? <img class="tarjeta-travesia__foto tarjeta-travesia__img" src={t.imagen.src} alt={t.imagen.alt} width={t.imagen.w} height={t.imagen.h} loading="lazy" decoding="async" />
     : <FotoSitio archivo={t.fotoArchivo} class="tarjeta-travesia__foto" sizes="(min-width: 720px) 24rem, 100vw" />}
-  <span class="tarjeta-travesia__tipo"><span class="sr-only">{e.tipo}: </span><Texto texto={t.tipo} /></span>
+  {definido(t.tipo) && <span class="tarjeta-travesia__tipo"><span class="sr-only">{e.tipo}: </span><Texto texto={t.tipo} /></span>}
   <h3 class="tarjeta-travesia__nombre">{t.nombre}</h3>
   <p class="tarjeta-travesia__datos">
     <Texto texto={t.lugar} /> · <Texto texto={t.fecha} />

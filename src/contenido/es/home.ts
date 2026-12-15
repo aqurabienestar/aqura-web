@@ -69,10 +69,10 @@ const home: PaginaHome = {
       { etiqueta: 'Tipo', valor: 'Campamento' },
     ],
     boton: {
-      texto: 'Lista de espera por WhatsApp',
+      texto: 'Preguntar por WhatsApp',
       mensaje: 'Hola Sergio, quiero información sobre Pulso Azul 2027.',
     },
-    enlace: { texto: 'Ver Pulso Azul 2027', ruta: '/pulso-azul' },
+    enlace: { texto: 'Inscripciones abiertas', ruta: '/pulso-azul' },
   },
 
   equipos: {

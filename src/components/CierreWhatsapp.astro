@@ -1,14 +1,16 @@
 ---
 import BotonWhatsapp from './BotonWhatsapp.astro';
-import type { Boton } from '../contenido/tipos';
+import type { Boton, Enlace } from '../contenido/tipos';
 
 interface Props {
   /** Texto del título; "{acento}" se reemplaza por la palabra en Mairo. */
   titulo: string;
   acento?: string;
   boton: Boton;
+  /** Si lleva a una página del sitio, reemplaza al botón de WhatsApp. */
+  enlace?: Enlace;
 }
-const { titulo, acento, boton } = Astro.props;
+const { titulo, acento, boton, enlace } = Astro.props;
 const [antes, despues] = acento ? titulo.split('{acento}') : [titulo, undefined];
 ---
 <!-- Fondo azul oscuro sólido: es el fondo válido para el imagotipo blanco -->
@@ -18,7 +20,9 @@ const [antes, despues] = acento ? titulo.split('{acento}') : [titulo, undefined]
     <h2 class="cierre__titulo">
       {antes}{acento && <span class="acento">{acento}</span>}{despues}
     </h2>
-    <BotonWhatsapp texto={boton.texto} mensaje={boton.mensaje} numero={boton.numero} variante="claro" grande />
+    {enlace
+      ? <a class="btn btn--claro btn--grande" href={enlace.ruta}>{enlace.texto}</a>
+      : <BotonWhatsapp texto={boton.texto} mensaje={boton.mensaje} numero={boton.numero} variante="claro" grande />}
   </div>
 </section>
 

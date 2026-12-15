@@ -12,6 +12,7 @@ import Inversion from '../components/terapia-acuatica/Inversion.astro';
 import Lugar from '../components/terapia-acuatica/Lugar.astro';
 import PreguntasFrecuentes from '../components/PreguntasFrecuentes.astro';
 import CierreWhatsapp from '../components/CierreWhatsapp.astro';
+import { definido } from '../lib/pendiente';
 import j from '../contenido/es/terapia-acuatica';
 ---
 <BaseLayout titulo={j.meta.titulo} descripcion={j.meta.descripcion} whatsappMensaje={j.meta.whatsapp} sinAlterno>
@@ -19,7 +20,8 @@ import j from '../contenido/es/terapia-acuatica';
   <QueEs datos={j.queEs} />
   <SistemaNervioso datos={j.sistemaNervioso} />
   <Beneficios datos={j.beneficios} />
-  <Embarazo datos={j.embarazo} />
+  <!-- docs/janzu.md §3: no se promociona en embarazo hasta tener el protocolo escrito -->
+  {definido(j.embarazo.pendiente.valor) && <Embarazo datos={j.embarazo} />}
   <Sesion datos={j.sesion} />
   <Facilitador datos={j.facilitador} />
   <Inversion datos={j.inversion} />

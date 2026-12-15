@@ -10,6 +10,7 @@ import {
   rutaEn,
   textos,
 } from '../i18n';
+import { bitacoraLista } from '../lib/pendiente';
 
 const idioma = idiomaDesdeUrl(Astro.url);
 const t = textos(idioma);
@@ -32,7 +33,7 @@ const anio = new Date().getFullYear();
     <nav class="footer__col" aria-labelledby="footer-nav">
       <h2 class="footer__titulo" id="footer-nav">{t.footer.tituloNavegacion}</h2>
       <ul>
-        {menuFooter.map((item) => (
+        {menuFooter.filter((item) => item.clave !== 'bitacora' || bitacoraLista).map((item) => (
           <li><a href={rutaEn(idioma, item.ruta)}>{t.nav[item.clave]}</a></li>
         ))}
       </ul>

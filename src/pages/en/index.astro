@@ -1,6 +1,9 @@
 ---
 // Placeholder: the English home is built once the Spanish version is approved.
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { INGLES_LISTO } from '../../sitio.mjs';
+
+if (!INGLES_LISTO) return Astro.redirect('/');
 ---
 <BaseLayout>
   <section class="seccion contenedor">

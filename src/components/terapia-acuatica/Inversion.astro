@@ -1,5 +1,6 @@
 ---
 import BotonWhatsapp from '../BotonWhatsapp.astro';
+import { definido } from '../../lib/pendiente';
 import Texto from '../Texto.astro';
 import type { PaginaTerapia } from '../../contenido/tipos';
 
@@ -30,7 +31,7 @@ const { datos } = Astro.props;
     )}
 
     <dl class="inversion__condiciones">
-      {datos.condiciones.map((c) => (
+      {datos.condiciones.filter((c) => definido(c.valor)).map((c) => (
         <div>
           <dt>{c.etiqueta}</dt>
           <dd><Texto texto={c.valor} /></dd>

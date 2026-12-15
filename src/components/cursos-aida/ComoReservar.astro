@@ -1,4 +1,5 @@
 ---
+import { definido } from '../../lib/pendiente';
 import Texto from '../Texto.astro';
 import type { PaginaCursosAida } from '../../contenido/tipos';
 
@@ -6,6 +7,7 @@ interface Props {
   datos: PaginaCursosAida['reservar'];
 }
 const { datos } = Astro.props;
+const listos = datos.datos.filter((d) => definido(d.valor));
 ---
 <section class="seccion reservar" id="reservar" aria-labelledby="t-reservar">
   <div class="contenedor reservar__grid">
@@ -24,14 +26,14 @@ const { datos } = Astro.props;
         ))}
       </ol>
 
-      <dl class="reservar__datos">
-        {datos.datos.map((d) => (
+      {listos.length > 0 && <dl class="reservar__datos">
+        {listos.map((d) => (
           <div>
             <dt>{d.etiqueta}</dt>
             <dd><Texto texto={d.valor} /></dd>
           </div>
         ))}
-      </dl>
+      </dl>}
     </div>
   </div>
 </section>

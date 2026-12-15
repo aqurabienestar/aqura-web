@@ -1,5 +1,5 @@
 ---
-// Próxima travesía + lista de espera por WhatsApp. Se usa en el Home y arriba en Travesías.
+// Próxima travesía: enlace a su página (botón principal) y pregunta por WhatsApp. Se usa en el Home y arriba en Travesías.
 import BotonWhatsapp from './BotonWhatsapp.astro';
 import Texto from './Texto.astro';
 import { idiomaDesdeUrl, rutaEn } from '../i18n';
@@ -24,8 +24,8 @@ const idioma = idiomaDesdeUrl(Astro.url);
       </dl>
     </div>
     <div class="proxima__acciones">
-      <BotonWhatsapp texto={datos.boton.texto} mensaje={datos.boton.mensaje} />
-      {datos.enlace && <a class="btn btn--texto" href={rutaEn(idioma, datos.enlace.ruta)}>{datos.enlace.texto}</a>}
+      {datos.enlace && <a class="btn btn--primario" href={rutaEn(idioma, datos.enlace.ruta)}>{datos.enlace.texto}</a>}
+      <BotonWhatsapp texto={datos.boton.texto} mensaje={datos.boton.mensaje} variante={datos.enlace ? 'secundario' : 'primario'} />
     </div>
   </div>
 </section>

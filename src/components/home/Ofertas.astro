@@ -1,4 +1,5 @@
 ---
+import { definido } from '../../lib/pendiente';
 import Texto from '../Texto.astro';
 import FotoSitio from '../FotoSitio.astro';
 import { idiomaDesdeUrl, rutaEn } from '../../i18n';
@@ -20,7 +21,7 @@ const idioma = idiomaDesdeUrl(Astro.url);
             <FotoSitio archivo={o.foto} proporcion="16 / 9" class="oferta__foto" />
             <span class="oferta__ante">{o.antetitulo}</span>
             <h3 class="oferta__titulo">{o.titulo}</h3>
-            <p class="oferta__texto"><Texto texto={o.texto} /></p>
+            {definido(o.texto) && <p class="oferta__texto"><Texto texto={o.texto} /></p>}
             <span class="oferta__enlace">
               {o.enlace.texto}
               <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">

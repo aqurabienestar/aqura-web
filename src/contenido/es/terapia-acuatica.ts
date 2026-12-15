@@ -67,7 +67,7 @@ const terapia: PaginaTerapia = {
           'Descomprime la columna mientras se flota; la espalda descansa.',
           'Genera mayor conciencia respiratoria.',
           'Favorece un descanso profundo; muchas personas reportan dormir mejor.',
-          'En embarazo, alivia la carga de la zona lumbar.',
+          // Vuelve con el protocolo de embarazo: 'En embarazo, alivia la carga de la zona lumbar.',
         ],
       },
       {

@@ -1,6 +1,7 @@
 ---
 import BotonWhatsapp from '../BotonWhatsapp.astro';
 import FotoSitio from '../FotoSitio.astro';
+import { definido } from '../../lib/pendiente';
 import Texto from '../Texto.astro';
 import type { PaginaEquipos } from '../../contenido/tipos';
 
@@ -23,7 +24,7 @@ const { datos, comoPedir } = Astro.props;
               <h3 id={`t-producto-${i}`}>{p.nombre}</h3>
               <p>{p.texto}</p>
               <dl class="producto__datos">
-                {p.datos.map((d) => (
+                {p.datos.filter((d) => definido(d.valor)).map((d) => (
                   <div><dt>{d.etiqueta}</dt><dd><Texto texto={d.valor} /></dd></div>
                 ))}
               </dl>

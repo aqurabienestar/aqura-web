@@ -1,4 +1,5 @@
 ---
+import { definido } from '../lib/pendiente';
 import Texto from './Texto.astro';
 import type { Pregunta } from '../contenido/tipos';
 
@@ -12,7 +13,7 @@ const { titulo, items } = Astro.props;
   <div class="contenedor faq__grid">
     <h2 id="t-faq">{titulo}</h2>
     <div class="faq__lista">
-      {items.map((item) => (
+      {items.filter((i) => definido(i.respuesta)).map((item) => (
         <details class="faq__item">
           <summary>
             <span>{item.pregunta}</span>

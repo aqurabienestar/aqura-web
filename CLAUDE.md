@@ -2,7 +2,7 @@
 
 Sitio de AQURA, la marca de apnea, Terapia Acuática y bienestar de Sergio Mejía Martínez (Pereira, Colombia). AIDA Master Instructor, bicampeón nacional de apnea indoor (2021 y 2022), creador del enfoque Apnea Integrativa.
 
-- Contenido y decisiones: `docs/handoff.md`. Es la fuente de verdad del texto. **No inventes contenido**: lo que no esté ahí va como `[POR DEFINIR]` visible.
+- Contenido y decisiones: `docs/handoff.md`. Es la fuente de verdad del texto. **No inventes contenido**: lo que no esté ahí va como `[POR DEFINIR]` en el archivo de contenido. Desde el lanzamiento el sitio publicado no muestra esos espacios (`src/lib/pendiente.ts`): al escribir el texto real, aparecen solos.
 - `docs/` es privado: está en `.gitignore` y existe solo en el PC de Sergio. No subirlo ni copiar al código lo marcado como interno (precios de Janzu, contactos, estrategia).
 - Identidad visual: skill `.claude/skills/aqura-brand/SKILL.md`. Úsala en todo lo visual y en todo texto escrito en nombre de AQURA.
 - Responde y escribe en español.
@@ -114,12 +114,18 @@ Menú: `Apnea ▾ (Cursos AIDA · Sesiones) | Terapia Acuática | Travesías | E
   - WhatsApp de esta página: Daniela (`573122698808`). El resto del sitio sigue con el de AQURA.
   - Rendimiento: las secciones usan `content-visibility` hasta que alguien salta con `#` (entonces se dibuja todo); fotos bajo el pliegue con `Foto.astro` (carga al acercarse); el movimiento arranca cuando el navegador queda libre.
   - Decisiones de Sergio (2026-12-14): itinerario como hojas de almanaque (papel arena con líneas de agua); cena de cierre el jueves 27; la primera inmersión es a pasos de la habitación; el cierre invita a ver AQURA sin "marcar territorio"; una sola opción de habitación privada en pareja con un valor único por persona (`hospedaje.privadaPorPersona` en el JSON); ícono de pestaña con olas (`public/pulso-azul/marca/favicon.svg` y PNG).
-  - Google: `/pulso-azul` se indexa aunque `BORRADOR` siga en true (prop `indexar` en `BaseLayout`). `public/sitemap.xml` lista solo las páginas lanzadas y `public/robots.txt` lo anuncia: al lanzar el resto del sitio, agregarlas ahí.
+  - Google: `/pulso-azul` se indexa aunque `BORRADOR` esté en true (prop `indexar` en `BaseLayout`). `public/robots.txt` anuncia `public/sitemap.xml`: agregar ahí cada página nueva.
   - Pendiente: valor promedio de la habitación privada (hoy $560.000 por persona, a confirmar con Siloe); itinerario 2027 definitivo.
 - [x] `/privacidad` (texto de `src/contenido/es/privacidad.md`), enlazada en el footer y en el formulario de Pulso Azul.
-- [ ] Versión en inglés
+- [x] Lanzamiento del sitio en español · 2026-12-15: `BORRADOR = false`, Google ya puede indexarlo; `public/sitemap.xml` lista las 13 páginas publicadas.
+  - Todo `[POR DEFINIR]` se oculta con `definido()`. Cada componente nuevo que muestre contenido pendiente debe usarlo.
+  - La Bitácora no se enlaza ni se publica hasta que una entrada tenga el cuerpo completo (`bitacoraLista`); entonces, agregarla al sitemap.
+  - Embarazo (sección, pregunta y beneficio) oculto hasta tener el protocolo escrito: lo pide `docs/janzu.md` §3. El beneficio está comentado en `terapia-acuatica.ts`.
+  - Pulso Azul figura con "Inscripciones abiertas" en Home y Travesías: cambiarlo cuando cierren o se llenen los cupos.
+  - Sin confirmar por Sergio: permisos de las personas en las fotos y de quien tomó la de portada.
+- [ ] Versión en inglés: con `INGLES_LISTO = false` (`src/sitio.mjs`) no hay selector ES / EN y `/en/` redirige al inicio.
 - [x] Publicación en Cloudflare Pages · 2026-11-23: `aqura-web.pages.dev`, se actualiza con cada push a `main` de `aqurabienestar/aqura-web` (repositorio público).
-  - `src/sitio.mjs`: `URL_SITIO` y `BORRADOR` (true = noindex en todo el sitio; false al lanzar).
+  - `src/sitio.mjs`: `URL_SITIO`, `BORRADOR` (true = noindex en todo el sitio) e `INGLES_LISTO`.
   - Qartella no trae tildes, ñ ni ¿: salen de `Qartella Acentos` (Montserrat ajustada) en `src/styles/fuentes.css`.
-  - Páginas sin versión en inglés: el selector EN lleva a `/en/`. Lo inexistente muestra `src/pages/404.astro`.
+  - Lo inexistente muestra `src/pages/404.astro`.
   - Dominio conectado (2026-11-25): `aqura.com.co`; `www` redirige con 301 (regla en Cloudflare).

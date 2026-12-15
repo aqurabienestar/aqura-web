@@ -1,4 +1,5 @@
 ---
+import { INGLES_LISTO } from '../sitio.mjs';
 import SelectorIdioma from './SelectorIdioma.astro';
 import IconoWhatsapp from './IconoWhatsapp.astro';
 import {
@@ -90,7 +91,7 @@ const whatsapp = enlaceWhatsapp(whatsappMensaje);
     </div>
 
     <div class="header__acciones">
-      <SelectorIdioma sinAlterno={sinAlterno} />
+      {INGLES_LISTO && <SelectorIdioma sinAlterno={sinAlterno} />}
       <a class="btn btn--primario header__whatsapp" href={whatsapp} target="_blank" rel="noopener">
         <IconoWhatsapp />
         {t.ui.whatsapp}

@@ -2,6 +2,7 @@
 // Encabezado de página interior: antetítulo, H1, frase y, opcionalmente, párrafo, botón de WhatsApp y foto.
 import BotonWhatsapp from './BotonWhatsapp.astro';
 import FotoSitio from './FotoSitio.astro';
+import { definido } from '../lib/pendiente';
 import Texto from './Texto.astro';
 import type { EncabezadoDatos } from '../contenido/tipos';
 
@@ -9,7 +10,9 @@ interface Props {
   datos: EncabezadoDatos;
 }
 const { datos } = Astro.props;
-const conDetalle = Boolean(datos.parrafo || datos.boton);
+const conFrase = definido(datos.frase);
+const conParrafo = definido(datos.parrafo);
+const conDetalle = Boolean(conParrafo || datos.boton);
 const conFoto = Boolean(datos.foto);
 ---
 <section class="encabezado">
@@ -18,8 +21,8 @@ const conFoto = Boolean(datos.foto);
       <div class="encabezado__texto">
         <span class="antetitulo">{datos.antetitulo}</span>
         <h1>{datos.titulo}</h1>
-        {datos.frase && <p class="entrada encabezado__frase"><Texto texto={datos.frase} /></p>}
-        {datos.parrafo && <p class="encabezado__parrafo"><Texto texto={datos.parrafo} /></p>}
+        {conFrase && <p class="entrada encabezado__frase"><Texto texto={datos.frase!} /></p>}
+        {conParrafo && <p class="encabezado__parrafo"><Texto texto={datos.parrafo!} /></p>}
         {datos.boton && <BotonWhatsapp texto={datos.boton.texto} mensaje={datos.boton.mensaje} grande />}
       </div>
       <FotoSitio archivo={datos.foto!} prioridad />
@@ -29,11 +32,11 @@ const conFoto = Boolean(datos.foto);
       <div>
         <span class="antetitulo">{datos.antetitulo}</span>
         <h1>{datos.titulo}</h1>
-        {datos.frase && <p class="entrada encabezado__frase"><Texto texto={datos.frase} /></p>}
+        {conFrase && <p class="entrada encabezado__frase"><Texto texto={datos.frase!} /></p>}
       </div>
       {conDetalle && (
         <div class="encabezado__detalle">
-          {datos.parrafo && <p><Texto texto={datos.parrafo} /></p>}
+          {conParrafo && <p><Texto texto={datos.parrafo!} /></p>}
           {datos.boton && <BotonWhatsapp texto={datos.boton.texto} mensaje={datos.boton.mensaje} grande />}
         </div>
       )}
