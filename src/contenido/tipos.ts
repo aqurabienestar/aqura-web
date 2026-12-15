@@ -81,7 +81,7 @@ export interface ProximaTravesiaDatos {
   enlace?: Enlace;
 }
 
-// ---------- Janzu ----------
+// ---------- Terapia Acuática ----------
 export interface Parrafo {
   /** Inicio en negrita, opcional ("En el cuerpo"). */
   destacado?: string;
@@ -93,12 +93,13 @@ export interface ListaTitulada {
   items: string[];
 }
 
-export interface PaginaJanzu {
+export interface PaginaTerapia {
   meta: Meta;
   encabezado: EncabezadoDatos & { foto: string };
   queEs: {
     titulo: string;
-    pilares: { titulo: string; texto: string }[];
+    tituloTecnicas: string;
+    tecnicas: { titulo: string; texto: string }[];
     parrafos: Parrafo[];
     firma: string;
     foto: string;

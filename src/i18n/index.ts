@@ -22,7 +22,7 @@ export function rutaBase(pathname: string): string {
   return sinPrefijo === '' ? '/' : sinPrefijo;
 }
 
-/** Convierte una ruta en español ("/janzu") a la del idioma pedido ("/en/janzu"). */
+/** Convierte una ruta en español ("/travesias") a la del idioma pedido ("/en/travesias"). */
 export function rutaEn(idioma: Idioma, ruta: string): string {
   const base = rutaBase(ruta);
   if (idioma === idiomaPorDefecto) return base;
@@ -53,16 +53,15 @@ export const menuPrincipal: ItemNav[] = [
       { clave: 'sesiones', ruta: '/apnea/sesiones' },
     ],
   },
-  { clave: 'janzu', ruta: '/janzu' },
+  { clave: 'terapia', ruta: '/terapia-acuatica' },
   { clave: 'travesias', ruta: '/travesias' },
   { clave: 'equipos', ruta: '/equipos' },
-  { clave: 'sergio', ruta: URL_SERGIO, externo: true },
 ];
 
 export const menuFooter: ItemNav[] = [
   { clave: 'cursosAida', ruta: '/apnea/cursos-aida' },
   { clave: 'sesiones', ruta: '/apnea/sesiones' },
-  { clave: 'janzu', ruta: '/janzu' },
+  { clave: 'terapia', ruta: '/terapia-acuatica' },
   { clave: 'travesias', ruta: '/travesias' },
   { clave: 'equipos', ruta: '/equipos' },
   { clave: 'bitacora', ruta: '/bitacora' },

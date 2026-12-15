@@ -1,24 +1,15 @@
 ---
 import FotoPendiente from '../FotoPendiente.astro';
-import type { PaginaJanzu } from '../../contenido/tipos';
+import type { PaginaTerapia } from '../../contenido/tipos';
 
 interface Props {
-  datos: PaginaJanzu['queEs'];
+  datos: PaginaTerapia['queEs'];
 }
 const { datos } = Astro.props;
 ---
 <section class="seccion que-es" id="que-es" aria-labelledby="t-que-es">
   <div class="contenedor">
     <h2 id="t-que-es">{datos.titulo}</h2>
-
-    <ul class="pilares">
-      {datos.pilares.map((p) => (
-        <li>
-          <span class="pilares__titulo">{p.titulo}</span>
-          <p>{p.texto}</p>
-        </li>
-      ))}
-    </ul>
 
     <div class="que-es__grid">
       <div class="que-es__texto">
@@ -29,6 +20,16 @@ const { datos } = Astro.props;
       </div>
       <FotoPendiente archivo={datos.foto} class="que-es__foto" />
     </div>
+
+    <h3 class="que-es__tecnicas">{datos.tituloTecnicas}</h3>
+    <ul class="pilares">
+      {datos.tecnicas.map((p) => (
+        <li>
+          <span class="pilares__titulo">{p.titulo}</span>
+          <p>{p.texto}</p>
+        </li>
+      ))}
+    </ul>
   </div>
 </section>
 
@@ -37,7 +38,7 @@ const { datos } = Astro.props;
 
   .pilares {
     list-style: none;
-    margin: var(--espacio-5) 0 var(--espacio-8);
+    margin: var(--espacio-5) 0 0;
     padding: 0;
     display: grid;
     gap: var(--espacio-5);
@@ -52,6 +53,8 @@ const { datos } = Astro.props;
     font-weight: 600;
   }
   .pilares p { margin: 0; }
+
+  .que-es__tecnicas { margin: var(--espacio-8) 0 0; }
 
   .que-es__grid { display: grid; gap: var(--espacio-7); align-items: start; }
   .que-es__texto { max-width: var(--ancho-lectura); font-size: var(--texto-lg); }

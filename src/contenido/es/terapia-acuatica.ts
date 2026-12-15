@@ -1,56 +1,57 @@
-// Janzu · español
-// Fuente: docs/janzu.md (documento maestro, 2026-11-19). Solo secciones [PUBLICABLE].
-import type { PaginaJanzu } from '../tipos';
+// Terapia Acuática · español
+// Fuente: docs/janzu.md (documento maestro, 2026-11-19), solo secciones [PUBLICABLE], y decisión de Sergio
+// (2026-12-15): la oferta se llama Terapia Acuática y el Janzu es una de sus técnicas.
+import type { PaginaTerapia } from '../tipos';
 
 const escribir = {
   texto: 'Escríbeme por WhatsApp',
-  mensaje: 'Hola Sergio, quiero información sobre una sesión de Janzu.',
+  mensaje: 'Hola Sergio, quiero información sobre una sesión de Terapia Acuática.',
 };
 
-const janzu: PaginaJanzu = {
+const terapia: PaginaTerapia = {
   meta: {
-    titulo: 'Janzu · terapia acuática',
+    titulo: 'Terapia Acuática',
     descripcion:
-      'El Janzu es un arte terapéutico de meditación en el agua. Sesiones individuales en Pereira con Sergio Mejía.',
+      'Terapia Acuática en Pereira con Sergio Mejía: Janzu, apnea guiada, respiración consciente y trabajo somático en sesiones individuales.',
     whatsapp: escribir.mensaje,
   },
 
   // §2 Definición corta
   encabezado: {
-    antetitulo: 'Terapia acuática',
-    titulo: 'Janzu',
+    antetitulo: 'Sesiones individuales',
+    titulo: 'Terapia Acuática',
     frase:
-      'El Janzu es un arte terapéutico de meditación en el agua. Una sesión individual donde el cuerpo flota, el movimiento es suave y la respiración se vuelve consciente, hasta que el sistema nervioso encuentra una calma que pocas veces conoce despierto.',
+      'Una sesión uno a uno donde el cuerpo flota, el movimiento es suave y la respiración se vuelve consciente, hasta que el sistema nervioso encuentra una calma que pocas veces conoce despierto.',
     boton: escribir,
-    foto: 'AQURA_JANZU_encabezado_01',
+    foto: 'AQURA_TERAPIA_encabezado_01',
   },
 
-  // §2 Texto principal + arte / terapia / meditación
   queEs: {
     titulo: 'Qué es',
-    pilares: [
-      { titulo: 'Arte', texto: 'Requiere disciplina, creatividad y práctica.' },
-      { titulo: 'Terapéutico', texto: 'Actúa sobre el cuerpo, la mente y la forma de habitarse.' },
-      { titulo: 'Meditación', texto: 'Lleva la mente de un estado de alerta a estados de quietud y escucha interna.' },
-    ],
     parrafos: [
-      { texto: 'En algún momento la superficie desaparece. El silencio bajo el agua es otro mundo: sin ruido, sin peso, sin prisa. El cuerpo recuerda algo antiguo.' },
-      { destacado: 'En el cuerpo', texto: 'la tensión muscular se suelta, la espalda descansa, las articulaciones encuentran espacio. Una hora después el cuerpo sale sintiéndose diferente: más liviano, más propio.' },
-      { destacado: 'En la mente', texto: 'la ansiedad baja, el estrés se disuelve. Algunos contactan con una sensación de quietud primaria, una calma que viene de antes. Muchos salen sin saber exactamente qué pasó. Solo saben que algo cambió.' },
-      { destacado: 'La sesión', texto: 'dura una hora, es uno a uno. No necesitas saber nadar ni hacer nada: esa es precisamente la práctica, soltar.' },
+      { texto: 'En algún momento la superficie desaparece. El silencio bajo el agua es otro mundo: sin ruido, sin peso, sin prisa. La tensión se suelta, la espalda descansa y la mente baja el ritmo.' },
+      { texto: 'La sesión dura una hora. No necesitas saber nadar ni hacer nada: esa es precisamente la práctica, soltar.' },
     ],
     firma: 'Un regalo para el sistema nervioso.',
-    foto: 'AQURA_JANZU_que-es_01',
+    foto: 'AQURA_TERAPIA_que-es_01',
+    tituloTecnicas: 'Qué integra',
+    tecnicas: [
+      { titulo: 'Janzu', texto: 'Arte terapéutico de meditación en el agua: movimiento suave y ondulante mientras flotas.' },
+      { titulo: 'Apnea guiada', texto: 'Momentos breves de silencio bajo el agua, progresivos y con una señal previa.' },
+      { titulo: 'Respiración consciente', texto: 'Marca el ritmo de la sesión y es la clave para ir profundo.' },
+      { titulo: 'Apnea Integrativa', texto: 'El enfoque de Sergio: técnica, fisiología, seguridad y trabajo mental.' },
+      { titulo: 'Trabajo somático', texto: 'Escuchar el cuerpo desde adentro: la tensión, el peso, el espacio.' },
+      { titulo: 'Consciencia fascial y ósea', texto: 'Atención a las fascias, los huesos y las articulaciones mientras el agua sostiene el peso.' },
+    ],
   },
 
-  // §2 Versión técnica breve (ya sin temperatura y con "favorece")
+  // §2 Versión técnica breve, reducida (sin temperatura y con "favorece")
   sistemaNervioso: {
     antetitulo: 'Con raíz técnica',
     titulo: 'Lo que ocurre en el sistema nervioso',
     parrafos: [
-      'El Janzu trabaja directamente sobre el sistema nervioso autónomo. En agua tibia la gravedad desaparece y el cuerpo deja de procesar el esfuerzo postural constante. Eso favorece la activación del sistema parasimpático: baja el cortisol, se regula la frecuencia cardíaca y el organismo entra en modo de restauración.',
-      'Los movimientos ondulantes y la respiración consciente acompañan el paso de las ondas cerebrales de Beta, la alerta cotidiana, hacia Alpha y Theta: el umbral de la meditación profunda y la escucha interna.',
-      'La presión hidrostática masajea músculos, fascias y órganos. La columna se descomprime. La respiración se expande. Las emociones encuentran cauce. El cuerpo recuerda una quietud que había olvidado.',
+      'En el agua el cuerpo deja de procesar el esfuerzo postural constante. Eso favorece la activación del sistema parasimpático, el que lleva al organismo a un modo de restauración.',
+      'La presión del agua masajea músculos, fascias y órganos. La columna se descomprime. La respiración se expande.',
     ],
   },
 
@@ -90,13 +91,13 @@ const janzu: PaginaJanzu = {
 
   // §3 Texto corto aprobado
   embarazo: {
-    titulo: 'Janzu en embarazo',
+    titulo: 'Terapia Acuática en embarazo',
     parrafos: [
       'En embarazo, el agua hace algo especial: la columna se descomprime, la zona lumbar descansa, las caderas se abren. El peso que el cuerpo carga cada día simplemente desaparece por un rato. El sistema nervioso de la mamá se regula, y ese estado de calma lo recibe el bebé también.',
       'Es de las experiencias más hermosas que existen en el agua.',
     ],
     pendiente: { etiqueta: 'Protocolo en embarazo (inmersiones, semanas, aval médico)', valor: '[POR DEFINIR]' },
-    foto: 'AQURA_JANZU_embarazo_01',
+    foto: 'AQURA_TERAPIA_embarazo_01',
   },
 
   // §5 La sesión
@@ -129,7 +130,7 @@ const janzu: PaginaJanzu = {
         'Date entre 40 minutos y 1 hora para integrar la experiencia.',
         'Evita el tráfico y los compromisos inmediatos; mejor un espacio tranquilo.',
         'Dale al cuerpo lo que pida: descanso temprano, silencio, escribir o dibujar si nace.',
-        'Cada Janzu es diferente.',
+        'Cada sesión es diferente.',
       ],
     },
     reprogramar: {
@@ -142,7 +143,7 @@ const janzu: PaginaJanzu = {
         'Presión baja.',
       ],
     },
-    foto: 'AQURA_JANZU_sesion_01',
+    foto: 'AQURA_TERAPIA_sesion_01',
   },
 
   // §8 Versión aprobada + voz auténtica (Documento Ancla)
@@ -152,8 +153,8 @@ const janzu: PaginaJanzu = {
     credenciales:
       'Certificado en Janzu niveles 1 y 2 (Colectivo Agua), Instructor Master AIDA de apnea, con formación en respiración consciente y más de 100 sesiones realizadas.',
     cita:
-      'El Janzu es una sesión uno a uno en la que se buscan estados profundos de relajación. Es una conexión con el agua y las aguas internas, un llamado y un volver al vientre materno. Hay momentos de inmersión donde la respiración consciente es la clave para ir profundo. En una sesión soltamos el control: como flotante no tienes que hacer nada, solo entregarte y dejar que el agua encuentre su cauce.',
-    foto: 'AQURA_JANZU_facilitador_01',
+      'Es una conexión con el agua y las aguas internas, un llamado y un volver al vientre materno. Hay momentos de inmersión donde la respiración consciente es la clave para ir profundo. En una sesión soltamos el control: como flotante no tienes que hacer nada, solo entregarte y dejar que el agua encuentre su cauce.',
+    foto: 'AQURA_TERAPIA_facilitador_01',
   },
 
   // §6 Precios y reservas
@@ -172,7 +173,7 @@ const janzu: PaginaJanzu = {
       { etiqueta: 'Cancelación y reprogramación', valor: '[POR DEFINIR]' },
       { etiqueta: 'Vigencia del paquete', valor: '[POR DEFINIR]' },
     ],
-    boton: { texto: 'Reservar por WhatsApp', mensaje: 'Hola Sergio, quiero reservar una sesión de Janzu.' },
+    boton: { texto: 'Reservar por WhatsApp', mensaje: 'Hola Sergio, quiero reservar una sesión de Terapia Acuática.' },
   },
 
   // §7 Lugar y horarios (sin fechas fijas)
@@ -184,13 +185,14 @@ const janzu: PaginaJanzu = {
     ],
     horario: { etiqueta: 'Franja habitual', valor: 'Miércoles y viernes, 10:00 a. m. y 11:00 a. m.' },
     nota: 'Agenda sujeta a disponibilidad. Escríbeme para conocer las fechas del mes.',
-    foto: 'AQURA_JANZU_lugar_01',
+    foto: 'AQURA_TERAPIA_lugar_01',
   },
 
   // §11 Preguntas frecuentes
   preguntas: {
     titulo: 'Preguntas frecuentes',
     items: [
+      { pregunta: '¿Qué es el Janzu?', respuesta: 'Un arte terapéutico de meditación en el agua, con movimientos suaves y ondulantes mientras flotas. Es una de las técnicas que integra la sesión.' },
       { pregunta: '¿Necesito saber nadar?', respuesta: 'No. No tienes que hacer nada: el agua y el acompañamiento te sostienen.' },
       { pregunta: '¿Me van a sumergir?', respuesta: 'Sí, hay momentos breves de silencio bajo el agua, siempre progresivos y con una señal previa. Se usa naricera y la respiración es por la boca. Puedes pausar la sesión en cualquier momento.' },
       { pregunta: '¿Hay contacto físico?', respuesta: 'Sí. Es respetuoso, dentro de un marco terapéutico, y se acuerda antes de empezar.' },
@@ -211,4 +213,4 @@ const janzu: PaginaJanzu = {
   },
 };
 
-export default janzu;
+export default terapia;

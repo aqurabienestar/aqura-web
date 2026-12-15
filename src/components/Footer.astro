@@ -1,6 +1,7 @@
 ---
 import {
   URL_INSTAGRAM,
+  URL_SERGIO,
   USUARIO_INSTAGRAM,
   WHATSAPP_VISIBLE,
   enlaceWhatsapp,
@@ -22,6 +23,10 @@ const anio = new Date().getFullYear();
       </a>
       <p class="footer__lema">{t.footer.lema}</p>
       <p class="footer__ubicacion">{t.footer.ubicacion}</p>
+      <p class="footer__creador">
+        {t.footer.creador} Sergio Mejía Martínez.<br />
+        <a href={URL_SERGIO} target="_blank" rel="noopener">{t.footer.masSergio}<span class="sr-only"> {t.ui.pestanaNueva}</span></a>
+      </p>
     </div>
 
     <nav class="footer__col" aria-labelledby="footer-nav">
@@ -74,6 +79,8 @@ const anio = new Date().getFullYear();
 
   .footer__lema { margin-bottom: var(--espacio-1); font-size: var(--texto-base); }
   .footer__ubicacion { margin: 0; color: var(--color-azul-oscuro); }
+  .footer__creador { margin: var(--espacio-5) 0 0; }
+  .footer__creador a { display: inline-flex; align-items: center; min-height: 2.5rem; color: var(--color-azul-oscuro); }
 
   .footer__titulo {
     margin-bottom: var(--espacio-4);

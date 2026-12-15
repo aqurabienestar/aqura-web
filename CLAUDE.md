@@ -1,6 +1,6 @@
 # AQURA — sitio web
 
-Sitio de AQURA, la marca de apnea, terapia acuática (Janzu) y bienestar de Sergio Mejía Martínez (Pereira, Colombia). AIDA Master Instructor, bicampeón nacional de apnea indoor (2021 y 2022), creador del enfoque Apnea Integrativa.
+Sitio de AQURA, la marca de apnea, Terapia Acuática y bienestar de Sergio Mejía Martínez (Pereira, Colombia). AIDA Master Instructor, bicampeón nacional de apnea indoor (2021 y 2022), creador del enfoque Apnea Integrativa.
 
 - Contenido y decisiones: `docs/handoff.md`. Es la fuente de verdad del texto. **No inventes contenido**: lo que no esté ahí va como `[POR DEFINIR]` visible.
 - `docs/` es privado: está en `.gitignore` y existe solo en el PC de Sergio. No subirlo ni copiar al código lo marcado como interno (precios de Janzu, contactos, estrategia).
@@ -52,9 +52,9 @@ Respetar el área de protección del manual. Nunca deformar, recolorear ni poner
 - Se escribe al lector de "tú".
 
 ## Estructura
-Menú: `Apnea ▾ (Cursos AIDA · Sesiones) | Janzu | Travesías | Equipos | Sergio` + botón WhatsApp.
-- `/` Home · `/apnea/cursos-aida` · `/apnea/sesiones` · `/janzu` · `/travesias` y `/travesias/<slug>` · `/equipos` · `/bitacora` y `/bitacora/<slug>` · `/contacto`
-- "Sergio" enlaza a `https://sergiomejiamartinez.com` en pestaña nueva.
+Menú: `Apnea ▾ (Cursos AIDA · Sesiones) | Terapia Acuática | Travesías | Equipos` + botón WhatsApp.
+- `/` Home · `/apnea/cursos-aida` · `/apnea/sesiones` · `/terapia-acuatica` (`/janzu` redirige con 301 en `public/_redirects`) · `/travesias` y `/travesias/<slug>` · `/equipos` · `/bitacora` y `/bitacora/<slug>` · `/contacto`
+- Sergio va en el footer, no en el menú: "AQURA es creación de Sergio Mejía Martínez" con enlace a `https://sergiomejiamartinez.com` en pestaña nueva.
 - Bitácora fuera del menú: accesible desde home y footer.
 
 ## Bilingüe
@@ -90,14 +90,15 @@ Menú: `Apnea ▾ (Cursos AIDA · Sesiones) | Janzu | Travesías | Equipos | Ser
   - El H1 usa "Apnea, terapia acuática y bienestar." (descripción del handoff) mientras llega la frase de marca.
   - Pendiente de Sergio: frase de marca, textos de Janzu y Travesías, próxima travesía (nombre, fecha, lugar, tipo), precio y foto de la boya, extracto de "Teoría del abismo".
 - [x] Janzu, Travesías, Equipos, Bitácora, Contacto (borradores, ES) · 2026-11-19
-  - Contenido en `src/contenido/es/{janzu,travesias,equipos,bitacora,contacto}.ts`. Travesías y Bitácora generan una página por elemento (`[slug].astro`).
+  - Contenido en `src/contenido/es/{terapia-acuatica,travesias,equipos,bitacora,contacto}.ts`. Travesías y Bitácora generan una página por elemento (`[slug].astro`).
   - Compartidos nuevos: `EncabezadoPagina`, `BloquesTexto`, `ProximaTravesia` (Home y Travesías).
   - Fotos: cada espacio reservado muestra su nombre de archivo con la convención `AQURA_[SECCION]_[descripcion]_[numero]` (irán en `public/img/`).
   - Contacto: el formulario no usa servidor; arma el mensaje y abre WhatsApp.
   - Pendiente: datos de cada travesía, precio y descripción de la boya, textos de la Bitácora (lanzar con 2 o 3).
-- [x] Janzu completa (ES) · 2026-11-19
+- [x] Terapia Acuática (antes Janzu) (ES) · 2026-11-19, renombrada 2026-12-15
+  - Decisión de Sergio: la oferta se llama **Terapia Acuática**; el Janzu es una de sus técnicas, junto con apnea guiada, respiración consciente, Apnea Integrativa, trabajo somático y consciencia fascial y ósea. No volver a usar Janzu como nombre de la oferta.
   - Fuente: `docs/janzu.md` (documento maestro). Usar solo secciones `[PUBLICABLE]` y respetar sus alertas (§0).
-  - Contenido en `src/contenido/es/janzu.ts`; secciones en `src/components/janzu/`. Precios ocultos por decisión de Sergio (`inversion.mostrarPrecios: false`): la web remite a WhatsApp.
+  - Contenido en `src/contenido/es/terapia-acuatica.ts`; secciones en `src/components/terapia-acuatica/`. Precios ocultos por decisión de Sergio (`inversion.mostrarPrecios: false`): la web remite a WhatsApp.
   - Pendiente de Sergio: protocolo en embarazo, política de cancelación y vigencia del paquete, reescribir el texto poético con voz propia.
 - [x] Fotos: registro central en `src/contenido/fotos.ts` (32 fotos). `/fotos` (interna, noindex) las lista por página. `FotoPendiente` falla en el build si pide una foto que no está registrada.
 - [x] Pulso Azul · Freediving Camp 2027 · 2026-12-14: `/pulso-azul`, construida desde `BRIEF_pulso-azul.md` v2 (marca propia: Poppins y colores de Pulso Azul).

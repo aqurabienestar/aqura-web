@@ -23,7 +23,7 @@ const home: PaginaHome = {
   },
 
   ofertas: {
-    tituloOculto: 'Cursos, sesiones, Janzu y travesías',
+    tituloOculto: 'Cursos, sesiones, Terapia Acuática y travesías',
     items: [
       {
         antetitulo: 'Apnea',
@@ -42,13 +42,12 @@ const home: PaginaHome = {
         foto: 'AQURA_SESIONES_encabezado_01',
       },
       {
-        antetitulo: 'Terapia acuática',
-        titulo: 'Janzu',
-        // docs/janzu.md §2, definición corta
-        texto: 'Un arte terapéutico de meditación en el agua. Una sesión individual donde el cuerpo flota, el movimiento es suave y la respiración se vuelve consciente.',
-        enlace: { texto: 'Conocer Janzu', ruta: '/janzu' },
+        antetitulo: 'Sesiones individuales',
+        titulo: 'Terapia Acuática',
+        texto: 'El cuerpo flota, el movimiento es suave y la respiración se vuelve consciente. Integra Janzu, apnea guiada y trabajo somático.',
+        enlace: { texto: 'Conocer la terapia', ruta: '/terapia-acuatica' },
         tono: 'aqua',
-        foto: 'AQURA_JANZU_encabezado_01',
+        foto: 'AQURA_TERAPIA_encabezado_01',
       },
       {
         antetitulo: 'Viajes, campamentos y retiros',

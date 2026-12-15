@@ -94,7 +94,7 @@ const travesias: PaginaTravesias = {
       },
       {
         slug: 'inmersion-pacifico',
-        nombre: 'Inmersión Pacífico · Janzu + certificación de apnea',
+        nombre: 'Inmersión Pacífico · Terapia Acuática + certificación de apnea',
         tipo: 'Certificación',
         fecha: '2026',
         lugar: 'Pacífico',

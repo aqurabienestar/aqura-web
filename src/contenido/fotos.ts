@@ -74,34 +74,34 @@ export const fotos: Record<string, Foto> = {
     formato: 'horizontal',
   },
 
-  // ---------- Janzu ----------
-  AQURA_JANZU_encabezado_01: {
-    pagina: 'Janzu', seccion: 'Encabezado (también tarjeta del Home)',
-    descripcion: 'Sesión de Janzu: persona flotando sostenida en el agua, movimiento suave',
+  // ---------- Terapia Acuática ----------
+  AQURA_TERAPIA_encabezado_01: {
+    pagina: 'Terapia Acuática', seccion: 'Encabezado (también tarjeta del Home)',
+    descripcion: 'Sesión de Terapia Acuática: persona flotando sostenida en el agua, movimiento suave',
     formato: 'horizontal', nota: 'Con permiso de la persona que aparece. Sin temperatura ni cartel de la piscina visible.',
   },
-  'AQURA_JANZU_que-es_01': {
-    pagina: 'Janzu', seccion: 'Qué es',
+  'AQURA_TERAPIA_que-es_01': {
+    pagina: 'Terapia Acuática', seccion: 'Qué es',
     descripcion: 'Detalle íntimo: rostro sereno flotando, o manos en el agua',
     formato: 'vertical',
   },
-  AQURA_JANZU_embarazo_01: {
-    pagina: 'Janzu', seccion: 'Janzu en embarazo',
-    descripcion: 'Mamá embarazada flotando en Janzu',
+  AQURA_TERAPIA_embarazo_01: {
+    pagina: 'Terapia Acuática', seccion: 'Terapia Acuática en embarazo',
+    descripcion: 'Mamá embarazada flotando durante una sesión',
     formato: 'horizontal', nota: 'Solo con autorización escrita de la mamá.',
   },
-  AQURA_JANZU_sesion_01: {
-    pagina: 'Janzu', seccion: 'Cómo es una sesión',
+  AQURA_TERAPIA_sesion_01: {
+    pagina: 'Terapia Acuática', seccion: 'Cómo es una sesión',
     descripcion: 'Momento de silencio bajo el agua o implementos (naricera, flotadores) antes de empezar',
     formato: 'horizontal',
   },
-  AQURA_JANZU_facilitador_01: {
-    pagina: 'Janzu', seccion: 'Quién facilita',
+  AQURA_TERAPIA_facilitador_01: {
+    pagina: 'Terapia Acuática', seccion: 'Quién facilita',
     descripcion: 'Retrato de Sergio en el agua o junto a la piscina, mirada tranquila',
     formato: 'vertical',
   },
-  AQURA_JANZU_lugar_01: {
-    pagina: 'Janzu', seccion: 'Dónde',
+  AQURA_TERAPIA_lugar_01: {
+    pagina: 'Terapia Acuática', seccion: 'Dónde',
     descripcion: 'La piscina de Aventuragua (Cerritos) vacía y en calma',
     formato: 'horizontal',
   },
@@ -155,7 +155,7 @@ export const fotos: Record<string, Foto> = {
   },
   AQURA_TRAVESIAS_pacifico_02: {
     pagina: 'Travesías', seccion: 'Inmersión Pacífico (galería)',
-    descripcion: 'Janzu o apnea durante la travesía', formato: 'horizontal',
+    descripcion: 'Terapia Acuática o apnea durante la travesía', formato: 'horizontal',
   },
   AQURA_TRAVESIAS_pacifico_03: {
     pagina: 'Travesías', seccion: 'Inmersión Pacífico (galería)',
