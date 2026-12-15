@@ -30,11 +30,8 @@
 .pa [hidden] { display: none !important; }
 .pa :focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; border-radius: 4px; }
 
-/* El footer de AQURA queda sobre su propio fondo blanco */
 /* Sin barra superior: los saltos con # no dejan espacio para ella */
 :root { scroll-padding-top: 1rem; }
-.footer { position: relative; z-index: 2; background: #fff; margin-top: 0 !important; }
-html:not(.pa-listo) .footer { content-visibility: auto; contain-intrinsic-size: auto 520px; }
 
 /* ---------- Tipografía ---------- */
 .pa h1, .pa h2, .pa h3 { font-family: var(--pa-fuente); color: inherit; margin: 0 0 1rem; text-wrap: balance; letter-spacing: 0; }

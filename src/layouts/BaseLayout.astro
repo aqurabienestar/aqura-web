@@ -37,6 +37,8 @@ interface Props {
   precargarQartella?: boolean;
   /** Sin la barra superior de AQURA (páginas con marca propia, como /pulso-azul). */
   sinHeader?: boolean;
+  /** Sin el footer de AQURA (la página debe enlazar a /privacidad por su cuenta). */
+  sinFooter?: boolean;
 }
 
 const idioma = idiomaDesdeUrl(Astro.url);
@@ -54,6 +56,7 @@ const {
   iconos,
   precargarQartella = true,
   sinHeader = false,
+  sinFooter = false,
 } = Astro.props;
 
 const tituloCompleto = tituloExacto ? tituloExacto : titulo ? `${titulo} · ${t.meta.tituloSitio}` : t.meta.tituloSitio;
@@ -110,7 +113,7 @@ const canonica = new URL(Astro.url.pathname, Astro.site);
     <main id="contenido" tabindex="-1">
       <slot />
     </main>
-    <Footer />
+    {!sinFooter && <Footer />}
     <WhatsappFlotante mensaje={whatsappMensaje} numero={whatsappNumero} />
   </body>
 </html>
