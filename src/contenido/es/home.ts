@@ -10,7 +10,7 @@ const home: PaginaHome = {
 
   portada: {
     titulo: 'Apnea, terapia acuática y bienestar.',
-    frase: '[POR DEFINIR] Frase de marca',
+    frase: 'Lo profundo empieza en la calma.',
     credenciales: [
       'Sergio Mejía Martínez',
       'AIDA Master Instructor',

@@ -87,8 +87,8 @@ Menú: `Apnea ▾ (Cursos AIDA · Sesiones) | Terapia Acuática | Travesías | E
   - Pendiente de Sergio: precios en USD, si los grupos incluyen empresas, fotos si las quiere. El cierre reutiliza la frase del encabezado.
 - [x] Home (ES, borrador) · 2026-11-19
   - Contenido en `src/contenido/es/home.ts`; secciones en `src/components/home/`.
-  - El H1 usa "Apnea, terapia acuática y bienestar." (descripción del handoff) mientras llega la frase de marca.
-  - Pendiente de Sergio: frase de marca, textos de Janzu y Travesías, próxima travesía (nombre, fecha, lugar, tipo), precio y foto de la boya, extracto de "Teoría del abismo".
+  - Frase de marca (elegida por Sergio, 2026-12-15): "Lo profundo empieza en la calma." Va debajo del H1 "Apnea, terapia acuática y bienestar."
+  - Pendiente de Sergio: texto de Travesías, próxima travesía (nombre, fecha, lugar, tipo), precio y foto de la boya, extracto de "Teoría del abismo".
 - [x] Janzu, Travesías, Equipos, Bitácora, Contacto (borradores, ES) · 2026-11-19
   - Contenido en `src/contenido/es/{terapia-acuatica,travesias,equipos,bitacora,contacto}.ts`. Travesías y Bitácora generan una página por elemento (`[slug].astro`).
   - Compartidos nuevos: `EncabezadoPagina`, `BloquesTexto`, `ProximaTravesia` (Home y Travesías).
